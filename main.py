@@ -5,6 +5,7 @@
 # The script is based on the code of PatchCore (https://github.com/amazon-science/patchcore-inspection)
 # ------------------------------------------------------------------
 
+import json
 import logging
 import os
 import sys
@@ -93,11 +94,18 @@ def run(
 
             SimpleNet.set_model_dir(os.path.join(models_dir, f"{i}"), dataset_name)
             if not test:
-                i_auroc, p_auroc, pro_auroc = SimpleNet.train(dataloaders["training"], dataloaders["testing"])
+                i_auroc, p_auroc, pro_auroc, pixel_ap = SimpleNet.train(dataloaders["training"], dataloaders["testing"])
             else:
                 # BUG: the following line is not using. Set test with True by default.
                 # i_auroc, p_auroc, pro_auroc =  SimpleNet.test(dataloaders["training"], dataloaders["testing"], save_segmentation_images)
                 print("Warning: Pls set test with true by default")
+
+            # Last meta epoch metrics (written every epoch by SimpleNet.train)
+            last = {}
+            stats_path = os.path.join(SimpleNet.ckpt_dir, "training_stats.json")
+            if os.path.exists(stats_path):
+                with open(stats_path) as f:
+                    last = json.load(f)["history"][-1]
 
             result_collect.append(
                 {
@@ -105,6 +113,11 @@ def run(
                     "instance_auroc": i_auroc, # auroc,
                     "full_pixel_auroc": p_auroc, # full_pixel_auroc,
                     "anomaly_pixel_auroc": pro_auroc,
+                    "pixel_ap": pixel_ap,
+                    "last_instance_auroc": last.get("i_auroc", float("nan")),
+                    "last_full_pixel_auroc": last.get("p_auroc", float("nan")),
+                    "last_anomaly_pixel_auroc": last.get("pro", float("nan")),
+                    "last_pixel_ap": last.get("pixel_ap", float("nan")),
                 }
             )
 
@@ -112,18 +125,27 @@ def run(
                 if key != "dataset_name":
                     LOGGER.info("{0}: {1:3.3f}".format(key, item))
 
-        LOGGER.info("\n\n-----\n")
+            # Per-class result: <ckpt_dir>/results.csv
+            utils.compute_and_store_final_results(
+                SimpleNet.ckpt_dir,
+                [list(result_collect[-1].values())[1:]],
+                column_names=list(result_collect[-1].keys())[1:],
+                row_names=[dataset_name],
+            )
 
-    # Store all results and mean scores to a csv-file.
-    result_metric_names = list(result_collect[-1].keys())[1:]
-    result_dataset_names = [results["dataset_name"] for results in result_collect]
-    result_scores = [list(results.values())[1:] for results in result_collect]
-    utils.compute_and_store_final_results(
-        run_save_path,
-        result_scores,
-        column_names=result_metric_names,
-        row_names=result_dataset_names,
-    )
+        # Store all results and mean scores to a csv-file.
+        # Updated after every class so finished classes are kept even if a later one fails.
+        result_metric_names = list(result_collect[-1].keys())[1:]
+        result_dataset_names = [results["dataset_name"] for results in result_collect]
+        result_scores = [list(results.values())[1:] for results in result_collect]
+        utils.compute_and_store_final_results(
+            run_save_path,
+            result_scores,
+            column_names=result_metric_names,
+            row_names=result_dataset_names,
+        )
+
+        LOGGER.info("\n\n-----\n")
 
 
 @main.command("net")

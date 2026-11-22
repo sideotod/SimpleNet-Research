@@ -1,1 +1,22 @@
+# Dataset
+data/
+mvtec_anomaly_detection/
+
+# Experiment outputs
+results/
+checkpoints/
+logs/
+runs/
+
+# Model weights
+*.pth
+*.pt
+*.ckpt
+
+# Python environment
+.venv/
+venv/
 __pycache__/*
+
+# Credentials
+.env

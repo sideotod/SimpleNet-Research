@@ -57,6 +57,10 @@ def compute_pixelwise_retrieval_metrics(anomaly_segmentations, ground_truth_mask
     auroc = metrics.roc_auc_score(
         flat_ground_truth_masks.astype(int), flat_anomaly_segmentations
     )
+    
+    pixel_ap = metrics.average_precision_score(
+        flat_ground_truth_masks.astype(int), flat_anomaly_segmentations
+    )
 
     precision, recall, thresholds = metrics.precision_recall_curve(
         flat_ground_truth_masks.astype(int), flat_anomaly_segmentations
@@ -75,6 +79,7 @@ def compute_pixelwise_retrieval_metrics(anomaly_segmentations, ground_truth_mask
 
     return {
         "auroc": auroc,
+        "pixel_ap" : pixel_ap,
         "fpr": fpr,
         "tpr": tpr,
         "optimal_threshold": optimal_threshold,
@@ -87,8 +92,8 @@ import pandas as pd
 from skimage import measure
 def compute_pro(masks, amaps, num_th=200):
 
-    df = pd.DataFrame([], columns=["pro", "fpr", "threshold"])
-    binary_amaps = np.zeros_like(amaps, dtype=np.bool)
+    df = []
+    binary_amaps = np.zeros_like(amaps, dtype=bool)
 
     min_th = amaps.min()
     max_th = amaps.max()
@@ -112,7 +117,9 @@ def compute_pro(masks, amaps, num_th=200):
         fp_pixels = np.logical_and(inverse_masks, binary_amaps).sum()
         fpr = fp_pixels / inverse_masks.sum()
 
-        df = df.append({"pro": np.mean(pros), "fpr": fpr, "threshold": th}, ignore_index=True)
+        df.append({"pro": np.mean(pros), "fpr": fpr, "threshold": th})
+        
+    df = pd.DataFrame(df)
 
     # Normalize FPR from 0 ~ 1 to 0 ~ 0.3
     df = df[df["fpr"] < 0.3]

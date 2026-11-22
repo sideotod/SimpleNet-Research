@@ -1,0 +1,22 @@
+# Python 3.11
+#
+# Install PyTorch FIRST (CUDA 12.8 build, required for RTX 50xx / Blackwell sm_120):
+#   pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
+# then:
+#   pip install -r requirements.txt
+#
+# imgaug is intentionally omitted: it is not imported anywhere, and it pulls in
+# opencv-python, which conflicts with opencv-python-headless (both provide cv2).
+
+numpy==1.26.4
+scipy==1.14.1
+scikit-learn==1.5.2
+scikit-image==0.24.0
+pandas==2.2.3
+opencv-python-headless==4.10.0.84
+pillow==10.4.0
+matplotlib==3.8.2
+timm==1.0.11
+tensorboard==2.18.0
+click==8.1.7
+tqdm==4.67.0

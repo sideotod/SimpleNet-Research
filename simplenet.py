@@ -8,6 +8,8 @@
 """detection methods."""
 import logging
 import os
+import time
+import json
 import pickle
 from collections import OrderedDict
 
@@ -70,7 +72,7 @@ class Projection(torch.nn.Module):
             _in = in_planes if i == 0 else _out
             _out = out_planes 
             self.layers.add_module(f"{i}fc", 
-                                   torch.nn.Linear(_in, _out))
+                                   torch.nn.Linear(_in, _out, bias=False))
             if i < n_layers - 1:
                 # if layer_type > 0:
                 #     self.layers.add_module(f"{i}bn", 
@@ -182,7 +184,7 @@ class SimpleNet(torch.nn.Module):
         if self.pre_proj > 0:
             self.pre_projection = Projection(self.target_embed_dimension, self.target_embed_dimension, pre_proj, proj_layer_type)
             self.pre_projection.to(self.device)
-            self.proj_opt = torch.optim.AdamW(self.pre_projection.parameters(), lr*.1)
+            self.proj_opt = torch.optim.Adam(self.pre_projection.parameters(), lr=lr * .1, weight_decay=1e-5)
 
         # Discriminator
         self.auto_noise = [auto_noise, None]
@@ -376,19 +378,20 @@ class SimpleNet(torch.nn.Module):
                 norm_segmentations, masks_gt)
                 # segmentations, masks_gt
             full_pixel_auroc = pixel_scores["auroc"]
+            pixel_ap = pixel_scores["pixel_ap"]
 
             pro = metrics.compute_pro(np.squeeze(np.array(masks_gt)), 
                                             norm_segmentations)
         else:
             full_pixel_auroc = -1 
+            pixel_ap = -1
             pro = -1
 
-        return auroc, full_pixel_auroc, pro
+        return auroc, full_pixel_auroc, pixel_ap, pro
         
     
     def train(self, training_data, test_data):
 
-        
         state_dict = {}
         ckpt_path = os.path.join(self.ckpt_dir, "ckpt.pth")
         if os.path.exists(ckpt_path):
@@ -402,9 +405,9 @@ class SimpleNet(torch.nn.Module):
 
             self.predict(training_data, "train_")
             scores, segmentations, features, labels_gt, masks_gt = self.predict(test_data)
-            auroc, full_pixel_auroc, anomaly_pixel_auroc = self._evaluate(test_data, scores, segmentations, features, labels_gt, masks_gt)
-            
-            return auroc, full_pixel_auroc, anomaly_pixel_auroc
+            auroc, full_pixel_auroc, pixel_ap, pro = self._evaluate(test_data, scores, segmentations, features, labels_gt, masks_gt)
+
+            return auroc, full_pixel_auroc, pro, pixel_ap
         
         def update_state_dict(d):
             
@@ -415,39 +418,100 @@ class SimpleNet(torch.nn.Module):
                 state_dict["pre_projection"] = OrderedDict({
                     k:v.detach().cpu() 
                     for k, v in self.pre_projection.state_dict().items()})
+                
+        def save_checkpoint(filename):
+            
+            state = {}
+            state["discriminator"] = OrderedDict({
+                k:v.detach().cpu() 
+                for k, v in self.discriminator.state_dict().items()})
+            
+            if self.pre_proj > 0:
+                state["pre_projection"] = OrderedDict({
+                    k:v.detach().cpu() 
+                    for k, v in self.pre_projection.state_dict().items()})
+                
+            torch.save(state, os.path.join(self.ckpt_dir, filename))
 
+        history = []
+        total_train_time = 0.0
+        max_train_vram = 0.0
+        
         best_record = None
         for i_mepoch in range(self.meta_epochs):
+            
+            torch.cuda.synchronize(self.device)
+            torch.cuda.reset_peak_memory_stats(self.device)
 
+            start = time.perf_counter()
+            
             self._train_discriminator(training_data)
+            
+            torch.cuda.synchronize(self.device)
+
+            train_time = time.perf_counter() - start
+            peak_vram = (torch.cuda.max_memory_allocated(self.device) / 1024**2)
+            
+            total_train_time += train_time
+            max_train_vram = max(max_train_vram, peak_vram)
 
             # torch.cuda.empty_cache()
             scores, segmentations, features, labels_gt, masks_gt = self.predict(test_data)
-            auroc, full_pixel_auroc, pro = self._evaluate(test_data, scores, segmentations, features, labels_gt, masks_gt)
+            auroc, full_pixel_auroc, pixel_ap, pro = self._evaluate(test_data, scores, segmentations, features, labels_gt, masks_gt)
             self.logger.logger.add_scalar("i-auroc", auroc, i_mepoch)
             self.logger.logger.add_scalar("p-auroc", full_pixel_auroc, i_mepoch)
             self.logger.logger.add_scalar("pro", pro, i_mepoch)
-
+            self.logger.logger.add_scalar("pixel-ap", pixel_ap, i_mepoch)
+            
+            self.logger.logger.add_scalar("train/time_sec", train_time, i_mepoch)
+            self.logger.logger.add_scalar("train/peak_vram_mib", peak_vram, i_mepoch)
+            
+            history.append({
+                "meta_epoch": i_mepoch + 1,
+                "i_auroc": float(auroc),
+                "p_auroc": float(full_pixel_auroc),
+                "pixel_ap": float(pixel_ap),
+                "pro": float(pro),
+                "train_time_sec": float(train_time),
+                "peak_train_vram_mib": float(peak_vram)
+            })
+            
+            with open(os.path.join(self.ckpt_dir, "training_stats.json"), "w") as f:
+                json.dump({
+                    "total_train_time_sec": total_train_time,
+                    "max_train_vram_mib": max_train_vram,
+                    "history": history
+                }, f, indent=2)
+            
             if best_record is None:
-                best_record = [auroc, full_pixel_auroc, pro]
+                best_record = [auroc, full_pixel_auroc, pro, pixel_ap]
                 update_state_dict(state_dict)
                 # state_dict = OrderedDict({k:v.detach().cpu() for k, v in self.state_dict().items()})
             else:
                 if auroc > best_record[0]:
-                    best_record = [auroc, full_pixel_auroc, pro]
+                    best_record = [auroc, full_pixel_auroc, pro, pixel_ap]
                     update_state_dict(state_dict)
                     # state_dict = OrderedDict({k:v.detach().cpu() for k, v in self.state_dict().items()})
                 elif auroc == best_record[0] and full_pixel_auroc > best_record[1]:
                     best_record[1] = full_pixel_auroc
                     best_record[2] = pro 
+                    best_record[3] = pixel_ap
                     update_state_dict(state_dict)
                     # state_dict = OrderedDict({k:v.detach().cpu() for k, v in self.state_dict().items()})
+            
+            mepoch = i_mepoch + 1
+            if mepoch % 10 == 0:
+                save_checkpoint(f"meta_epoch_{mepoch:03d}.pth")
+            if mepoch == self.meta_epochs:
+                save_checkpoint("last.pth")
 
-            print(f"----- {i_mepoch} I-AUROC:{round(auroc, 4)}(MAX:{round(best_record[0], 4)})"
-                  f"  P-AUROC{round(full_pixel_auroc, 4)}(MAX:{round(best_record[1], 4)}) -----"
-                  f"  PRO-AUROC{round(pro, 4)}(MAX:{round(best_record[2], 4)}) -----")
+            print(f"----- {i_mepoch}th meta epoch -----\n"
+                  f"  I-AUROC:{round(auroc, 4)}(MAX:{round(best_record[0], 4)})\n"
+                  f"  P-AUROC:{round(full_pixel_auroc, 4)}(MAX:{round(best_record[1], 4)}\n"
+                  f"  PRO-AUROC:{round(pro, 4)}(MAX:{round(best_record[2], 4)})\n"
+                  f"  Pixel-AP:{round(pixel_ap, 4)}(MAX:{round(best_record[3], 4)})\n")
         
-        torch.save(state_dict, ckpt_path)
+        torch.save(state_dict, os.path.join(self.ckpt_dir, "best.pth"))
         
         return best_record
             
