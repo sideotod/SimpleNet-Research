@@ -37,6 +37,7 @@ _DATASETS = {
 @click.option("--run_name", type=str, default="test")
 @click.option("--test", is_flag=True)
 @click.option("--save_segmentation_images", is_flag=True, default=False, show_default=True)
+@click.option("--feat_analysis", is_flag=True)  # [HW2] per-epoch feature analysis (analysis.py)
 def main(**kwargs):
     pass
 
@@ -51,7 +52,8 @@ def run(
     log_project,
     run_name,
     test,
-    save_segmentation_images
+    save_segmentation_images,
+    feat_analysis,  # [HW2]
 ):
     methods = {key: item for (key, item) in methods}
 
@@ -93,6 +95,7 @@ def run(
             # torch.cuda.empty_cache()
 
             SimpleNet.set_model_dir(os.path.join(models_dir, f"{i}"), dataset_name)
+            SimpleNet.feat_analysis = feat_analysis  # [HW2]
             if not test:
                 i_auroc, p_auroc, pro_auroc, pixel_ap = SimpleNet.train(dataloaders["training"], dataloaders["testing"])
             else:

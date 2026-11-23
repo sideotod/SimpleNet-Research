@@ -22,6 +22,7 @@ from torch.utils.tensorboard import SummaryWriter
 
 import common
 import metrics
+import analysis  # [HW2] per-epoch feature analysis (--feat_analysis)
 from utils import plot_segmentation_images
 
 LOGGER = logging.getLogger(__name__)
@@ -438,6 +439,9 @@ class SimpleNet(torch.nn.Module):
         max_train_vram = 0.0
         
         best_record = None
+        # [HW2] collapse checkpoints / per-epoch feature analysis
+        prev_state, max_auroc = None, None
+        fa_cache = analysis.build_cache(self, training_data.dataset, test_data.dataset) if getattr(self, "feat_analysis", False) else None
         for i_mepoch in range(self.meta_epochs):
             
             torch.cuda.synchronize(self.device)
@@ -465,7 +469,11 @@ class SimpleNet(torch.nn.Module):
             
             self.logger.logger.add_scalar("train/time_sec", train_time, i_mepoch)
             self.logger.logger.add_scalar("train/peak_vram_mib", peak_vram, i_mepoch)
-            
+
+            # [HW2] collapse = I-AUROC more than 5%p below the best of the previous epochs
+            collapse = max_auroc is not None and auroc < max_auroc - 0.05
+            fa = analysis.feature_epoch(self, fa_cache, i_mepoch) if fa_cache is not None else None
+
             history.append({
                 "meta_epoch": i_mepoch + 1,
                 "i_auroc": float(auroc),
@@ -473,7 +481,9 @@ class SimpleNet(torch.nn.Module):
                 "pixel_ap": float(pixel_ap),
                 "pro": float(pro),
                 "train_time_sec": float(train_time),
-                "peak_train_vram_mib": float(peak_vram)
+                "peak_train_vram_mib": float(peak_vram),
+                "collapse": bool(collapse),  # [HW2]
+                "feature_analysis": fa,  # [HW2]
             })
             
             with open(os.path.join(self.ckpt_dir, "training_stats.json"), "w") as f:
@@ -500,10 +510,19 @@ class SimpleNet(torch.nn.Module):
                     # state_dict = OrderedDict({k:v.detach().cpu() for k, v in self.state_dict().items()})
             
             mepoch = i_mepoch + 1
-            if mepoch % 10 == 0:
+            if mepoch % 10 == 0 or mepoch == 1:  # [HW2] + epoch 1
                 save_checkpoint(f"meta_epoch_{mepoch:03d}.pth")
             if mepoch == self.meta_epochs:
                 save_checkpoint("last.pth")
+
+            # [HW2] keep the collapsed epoch and the epoch right before it
+            if collapse:
+                save_checkpoint(f"collapse_epoch_{mepoch:03d}.pth")
+                torch.save(prev_state, os.path.join(self.ckpt_dir, f"collapse_epoch_{mepoch:03d}_prev.pth"))
+            prev_state = {"discriminator": OrderedDict({k: v.detach().cpu().clone() for k, v in self.discriminator.state_dict().items()})}
+            if self.pre_proj > 0:
+                prev_state["pre_projection"] = OrderedDict({k: v.detach().cpu().clone() for k, v in self.pre_projection.state_dict().items()})
+            max_auroc = auroc if max_auroc is None else max(max_auroc, auroc)
 
             print(f"----- {i_mepoch}th meta epoch -----\n"
                   f"  I-AUROC:{round(auroc, 4)}(MAX:{round(best_record[0], 4)})\n"

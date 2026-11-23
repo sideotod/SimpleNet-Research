@@ -33,7 +33,8 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 
 ### Paper vs Official GitHub
 
-원 논문과 공식 GitHub 구현은 설정이 다르다. **기본 실험은 논문 설정(`run_paper.sh`)** 으로 진행한다.
+원 논문과 공식 GitHub 구현은 설정이 다르다. **기본 실험은 논문 설정** 으로 진행한다.
+주 결과는 논문 설정에 epoch별 분석 기록만 더한 `run_baseline.sh`(run 이름 `baseline`)로 낸다. 학습 동작은 `run_paper.sh`와 같다.
 결과가 논문 수치와 유의미하게 다르면 GitHub 설정(`run_github.sh`)으로 추가 실험해서 원인을 분석한다.
 
 | | Paper (`run_paper.sh`) | GitHub (`run_github.sh`) |
@@ -75,27 +76,52 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 ### 논문 설정에 맞춘 수정 — `simplenet.py`
 | 위치 | 원본 | 변경 |
 |---|---|---|
-| L75 | `torch.nn.Linear(_in, _out)` | `bias=False` (논문: bias 없는 FC Adapter) |
-| L187 | `AdamW(..., lr*.1)` | `Adam(..., lr=lr*.1, weight_decay=1e-5)` |
+| L76 | `torch.nn.Linear(_in, _out)` | `bias=False` (논문: bias 없는 FC Adapter) |
+| L188 | `AdamW(..., lr*.1)` | `Adam(..., lr=lr*.1, weight_decay=1e-5)` |
 
 ### 기록 기능 추가
 | 위치 | 내용 |
 |---|---|
-| `simplenet.py` L422 | `save_checkpoint()` 추가. `meta_epoch_010/020/030/040.pth`, `last.pth` 저장 |
-| `simplenet.py` L514 | test I-AUROC 기준 best 모델을 `best.pth`로 저장 (원본은 `ckpt.pth`) |
-| `simplenet.py` L441–L467 | meta epoch마다 discriminator 학습 시간, Peak VRAM 측정 (평가 시간은 제외). TensorBoard에 `train/time_sec`, `train/peak_vram_mib` 기록 |
-| `simplenet.py` L479 | `training_stats.json`에 epoch별 지표, 시간, VRAM 저장 (매 epoch 갱신) |
-| `simplenet.py` L381, L387 | `_evaluate()`가 Pixel AP도 반환하도록 변경. TensorBoard에 `pixel-ap` 기록 |
+| `simplenet.py` L423 | `save_checkpoint()` 추가. `meta_epoch_010/020/030/040.pth`, `last.pth` 저장 |
+| `simplenet.py` L533 | test I-AUROC 기준 best 모델을 `best.pth`로 저장 (원본은 `ckpt.pth`) |
+| `simplenet.py` L437–L471 | meta epoch마다 discriminator 학습 시간, Peak VRAM 측정 (평가 시간은 제외). TensorBoard에 `train/time_sec`, `train/peak_vram_mib` 기록 |
+| `simplenet.py` L489 | `training_stats.json`에 epoch별 지표, 시간, VRAM 저장 (매 epoch 갱신) |
+| `simplenet.py` L382, L391, L468 | `_evaluate()`가 Pixel AP도 반환하도록 변경. TensorBoard에 `pixel-ap` 기록 |
 | `metrics.py` L61 | Pixel AP 계산 추가. P-AUROC와 같은 GT 기준(`astype(int)`) 사용 |
-| `main.py` L103–L146 | `results.csv`에 `pixel_ap`, `last_*` 열 추가. 클래스마다 결과를 저장하고 전체 `results.csv`도 갱신 |
+| `main.py` L106–L149 | `results.csv`에 `pixel_ap`, `last_*` 열 추가. 클래스마다 결과를 저장하고 전체 `results.csv`도 갱신 |
 
 ### 에러 수정 (최신 라이브러리 호환)
 | 위치 | 문제 | 수정 |
 |---|---|---|
 | `metrics.py` L96 | numpy ≥1.24에서 `np.bool`이 제거됨 | `bool` |
 | `metrics.py` L95, L120–L122 | pandas 2.x에서 `DataFrame.append`가 제거됨 | list에 모은 뒤 `pd.DataFrame` |
-| `simplenet.py` L408–L410 | `_evaluate()` 반환값이 4개인데 3개로 unpack | 4개로 받음 |
-| `main.py` L97 | `train()` 반환값이 4개인데 3개로 unpack | 4개로 받음 |
+| `simplenet.py` L409–L411 | `_evaluate()` 반환값이 4개인데 3개로 unpack | 4개로 받음 |
+| `main.py` L100 | `train()` 반환값이 4개인데 3개로 unpack | 4개로 받음 |
+
+### 분석 기능 추가 (중간 보고서용)
+원본 코드는 지우지 않고, 원본 파일에는 새 코드와 연결하는 줄만 추가했다. 해당 줄에는 `# [HW2]` 주석이 붙어 있다.
+
+| 위치 | 내용 |
+|---|---|
+| `simplenet.py` L25 | `import analysis` |
+| `simplenet.py` L442–L444 | 학습 시작 전 붕괴 판정 변수 초기화. `--feat_analysis`일 때 분석용 feature 캐시 생성 |
+| `simplenet.py` L473–L475 | **붕괴 판정**: I-AUROC가 이전 epoch까지의 최고값보다 5%p 넘게 낮으면 붕괴. `--feat_analysis`일 때 epoch별 feature 분석 실행 (학습 시간 측정이 끝난 뒤라 train time에 포함되지 않음) |
+| `simplenet.py` L485–L486 | `training_stats.json` history에 `collapse`, `feature_analysis` 추가 |
+| `simplenet.py` L513 | checkpoint 저장 조건에 epoch 1 추가 (`meta_epoch_001.pth`) |
+| `simplenet.py` L518–L526 | 붕괴한 epoch와 그 직전 epoch를 `collapse_epoch_XXX.pth`, `collapse_epoch_XXX_prev.pth`로 저장 |
+| `main.py` L40, L56, L98 | `--feat_analysis` 옵션 추가와 연결 |
+
+새 파일:
+
+| 파일 | 내용 |
+|---|---|
+| `analysis.py` | epoch별 feature 분석. 고정된 patch 집합(정상 train, 정상 test, 실제 결함, 가짜 결함)에 대해 점수 통계, patch AUROC, 최근접 거리(adapter 전/후), 가중치 변화량을 계산해 TensorBoard `fa/*`와 `training_stats.json`에 기록 |
+| `evaluate.py` | 저장된 checkpoint 평가. 성능 지표는 원본 `_predict()`와 `_evaluate()`로 계산(학습 때와 같음). 효율(FPS, latency, peak VRAM), layer2/layer3 분석, PCA·t-SNE용 feature 저장 |
+| `make_figures.py` | 결과를 읽어 보고서용 표와 그림 생성 (GPU 불필요) |
+| `run_baseline.sh` | `run_paper.sh` + `--feat_analysis`, run 이름 `baseline` |
+| `run_eval.sh` | `last` 평가(전체), `best` 평가(지표만), 붕괴 checkpoint 평가, 그림 생성 |
+
+**재현성:** `analysis.py`는 학습 쪽 난수 흐름을 건드리지 않는다. MVTec transform은 p=0이어도 torch RNG를 소비하므로, 분석은 모두 `torch.random.fork_rng` 안에서 `dataset[i]`로 이미지를 읽고 지역 생성기로만 샘플링한다. 같은 seed에서 `--feat_analysis`를 켜도 학습 수치가 끄고 돌린 것과 동일함을 확인했다.
 
 ### 그 외
 - `run.sh`: `--gpu 4` → `--gpu 0`. 공식 설정 그대로이며 `run_github.sh`와 같다.
@@ -146,17 +172,40 @@ $HOME/datasets/MVTec_ad/
 
 ### 학습 + 평가
 ```bash
-bash run_paper.sh     # 논문 설정 (기본 실험)
+bash run_baseline.sh  # 논문 설정 + epoch별 분석 기록 (주 결과, run 이름 baseline)
+bash run_eval.sh      # baseline 평가 + 보고서용 표·그림
+bash run_paper.sh     # 논문 설정 (1차 실험, run 이름 run_paper)
 bash run_github.sh    # 공식 GitHub 설정 (비교용)
 ```
 
 원격 실행이라면 접속이 끊겨도 학습이 계속되도록 tmux 안에서 돌린다.
 ```bash
 tmux new -s baseline
-bash run_paper.sh 2>&1 | tee train_paper.log
+bash run_baseline.sh 2>&1 | tee logs/baseline.log
 ```
 
 - 같은 `--run_name`으로 다시 실행하면 이전 결과를 **덮어쓴다**. 재실험할 때는 run_name을 바꾼다.
+
+### 평가 (`evaluate.py`)
+```bash
+python evaluate.py --run results/MVTecAD_Results/simplenet_mvtec_paper/baseline \
+    --data $HOME/datasets/MVTec_ad --ckpt last --bench --layer_analysis --feat_dump --save_seg
+```
+
+| 옵션 | 내용 |
+|---|---|
+| `--ckpt` | `last`, `best`, `meta_epoch_010` 등. `collapse`를 주면 모든 `collapse_epoch_*.pth`를 평가 |
+| `--bench` | 학습과 같은 방식(`synchronize` + `perf_counter`, `max_memory_allocated`)으로 효율 측정. 경로 3가지: `model`(backbone→adapter→discriminator), `lean`(+ anomaly map 생성), `original`(원본 `_predict()` 그대로. 1536채널 feature map upsample 포함) |
+| `--layer_analysis` | layer2 / layer3 / layer2+3(SimpleNet embedding) feature로 kNN anomaly map을 만들어 I-AUROC, P-AUROC, Pixel AP 비교. PCA→RGB 시각화 저장 |
+| `--feat_dump` | PCA·t-SNE용 patch feature(adapter 전/후, 가짜 결함 포함)와 점수 저장 |
+| `--save_seg` | 원본 `save_segmentation_images()` 호출 |
+| `--classes` | 일부 클래스만 평가 (기본: 15개 전체) |
+
+### 표·그림 (`make_figures.py`)
+```bash
+python make_figures.py --run results/MVTecAD_Results/simplenet_mvtec_paper/baseline
+```
+`<run>/figures/`에 표(`results`, `efficiency`, `layer`의 csv와 md)와 그림(`epoch_auroc`, `train_dynamics`, `feature_dynamics`, `features_<class>`, `scores_<class>`)을 만든다.
 
 ### TensorBoard
 ```bash
@@ -167,18 +216,29 @@ tensorboard --logdir results --port 6006
 - 학습: `loss`, `p_true`, `p_fake` (iteration 단위)
 - 평가: `i-auroc`, `p-auroc`, `pro`, `pixel-ap` (meta epoch 단위)
 - 자원: `train/time_sec`, `train/peak_vram_mib` (meta epoch 단위)
+- 분석 (`--feat_analysis`일 때, meta epoch 단위): `fa/score_mean/*`, `fa/auroc/*`, `fa/nn_after/*`, `fa/weight_change/*` 등
 
 ## 출력 구조
 
 ```
 results/MVTecAD_Results/<log_group>/<run_name>/
 ├── results.csv                     # 전체 클래스 결과 + Mean (클래스마다 갱신)
+├── eval_last.csv                   # evaluate.py 요약 (eval_best.csv, eval_collapse.csv)
+├── figures/                        # make_figures.py 출력
 └── models/0/mvtec_<class>/
     ├── results.csv                 # 해당 클래스 결과
-    ├── training_stats.json         # epoch별 지표 / 학습 시간 / Peak VRAM
-    ├── meta_epoch_010.pth ... 040.pth
+    ├── training_stats.json         # epoch별 지표 / 학습 시간 / Peak VRAM / 붕괴 여부 / feature 분석
+    ├── meta_epoch_001.pth, 010.pth ... 040.pth
+    ├── collapse_epoch_XXX.pth      # 붕괴한 epoch
+    ├── collapse_epoch_XXX_prev.pth # 그 직전 epoch
     ├── last.pth                    # 마지막 meta epoch (주 결과)
-    ├── best.pth                    # test I-AUROC 최고 epoch (공식 방식, 참고용)
+    ├── best.pth                    # test I-AUROC 최고 epoch (공식 방식, oracle 참고용)
+    ├── eval_last/                  # evaluate.py 출력
+    │   ├── eval.json               # 지표 + 효율
+    │   ├── layer.json              # layer 분석
+    │   ├── layer_vis/              # 이미지 | GT | PCA(RGB) | kNN map | SimpleNet map
+    │   ├── features.npz            # PCA·t-SNE용 feature
+    │   └── output/                 # 원본 save_segmentation_images() 결과
     └── tb/                         # TensorBoard 로그
 ```
 
