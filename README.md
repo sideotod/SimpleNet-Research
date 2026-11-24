@@ -110,6 +110,7 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 | `simplenet.py` L513 | checkpoint 저장 조건에 epoch 1 추가 (`meta_epoch_001.pth`) |
 | `simplenet.py` L518–L526 | 붕괴한 epoch와 그 직전 epoch를 `collapse_epoch_XXX.pth`, `collapse_epoch_XXX_prev.pth`로 저장 |
 | `main.py` L40, L56, L98 | `--feat_analysis` 옵션 추가와 연결 |
+| `main.py` L28 | 데이터셋 `mvtec2`(MVTec AD 2) 등록 |
 
 새 파일:
 
@@ -121,6 +122,8 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 | `run_baseline.sh` | `run_paper.sh` + `--feat_analysis`, run 이름 `baseline` |
 | `run_eval.sh` | `last` 평가(전체), `best` 평가(지표만), 붕괴 checkpoint 평가, 그림 생성 |
 | `run_res288.sh` | **E4.** `run_paper.sh`에서 입력 해상도만 GitHub 설정(resize 329, crop 288 → patch 격자 36×36)으로 바꾼 학습, 이어서 `last` 평가(지표 + 효율)와 그림 생성. run 이름 `res288` |
+| `datasets/mvtec2.py` | **E3.** MVTec AD 2 로더. `MVTecDataset`을 상속하고 경로와 전처리만 바꿈: test = `test_public`, mask = `test_public/ground_truth/bad/<name>_mask.png`, 이미지 전체를 `imagesize`×`imagesize`로 resize(center crop 없음, 가장자리 결함 보존, `resize` 무시) |
+| `run_ad2.sh` | **E3.** `run_paper.sh`와 같은 모델·학습으로 MVTec AD 2 8개 클래스 학습(256×256, 격자 32×32), 이어서 `last` 평가(지표 + 효율, `test_public`)와 그림 생성. 결과 `results/MVTecAD2_Results/simplenet_mvtec2/baseline` |
 | `run_analysis.sh` | 추가 분석 E1(`--stage_analysis`), E2(`--knn_bench`) 실행 후 그림 생성. 기존 `eval.json` 항목은 유지하고 새 항목만 더한다 |
 
 **재현성:** `analysis.py`는 학습 쪽 난수 흐름을 건드리지 않는다. MVTec transform은 p=0이어도 torch RNG를 소비하므로, 분석은 모두 `torch.random.fork_rng` 안에서 `dataset[i]`로 이미지를 읽고 지역 생성기로만 샘플링한다. 같은 seed에서 `--feat_analysis`를 켜도 학습 수치가 끄고 돌린 것과 동일함을 확인했다.
@@ -178,6 +181,7 @@ bash run_baseline.sh  # 논문 설정 + epoch별 분석 기록 (주 결과, run 
 bash run_eval.sh      # baseline 평가 + 보고서용 표·그림
 bash run_analysis.sh  # 추가 분석 E1(단계별 신호 손실, 결함 크기), E2(kNN 비용) + 그림
 bash run_res288.sh    # E4: 해상도만 288로 바꾼 학습 + 평가 (run 이름 res288)
+bash run_ad2.sh       # E3: MVTec AD 2 학습 + test_public 평가
 bash run_paper.sh     # 논문 설정 (1차 실험, run 이름 run_paper)
 bash run_github.sh    # 공식 GitHub 설정 (비교용)
 ```
@@ -205,7 +209,8 @@ python evaluate.py --run results/MVTecAD_Results/simplenet_mvtec_paper/baseline 
 | `--save_seg` | 원본 `save_segmentation_images()` 호출 |
 | `--stage_analysis` | **E1.** 같은 28×28 patch 격자를 ① backbone feature kNN, ② adapter 출력 kNN, ③ discriminator로 점수화하고, 각각 bilinear upsample만 한 지도와 Gaussian(σ=4)까지 적용한 지도를 비교해 localization 신호가 어느 단계에서 줄어드는지 측정. 결함 이미지마다 결함 면적 비율과 이미지별 Pixel AP도 기록(`stage.json`). kNN 저장소는 `--bank_per_image`개씩 샘플링 |
 | `--knn_bench` | **E2.** SimpleNet backbone feature(adapter 입력)로 memory bank kNN을 만들어 저장소 크기별(`--knn_ratios`, 기본 100% / 10% / 1%, PatchCore 방식 greedy coreset) 정확도, FPS, latency, VRAM, 저장소 크기를 측정(`knn.json`). 측정 방식은 `--bench`와 같음 |
-| `--classes` | 일부 클래스만 평가 (기본: 15개 전체) |
+| `--dataset` | `mvtec`(기본) 또는 `mvtec2`. 결과 폴더 `models/0/<dataset>_<class>`를 읽음 |
+| `--classes` | 일부 클래스만 평가 (기본: 해당 데이터셋 전체 클래스) |
 
 ### 표·그림 (`make_figures.py`)
 ```bash

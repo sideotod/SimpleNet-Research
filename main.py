@@ -25,6 +25,7 @@ LOGGER = logging.getLogger(__name__)
 
 _DATASETS = {
     "mvtec": ["datasets.mvtec", "MVTecDataset"],
+    "mvtec2": ["datasets.mvtec2", "MVTec2Dataset"],  # [HW2] MVTec AD 2
 }
 
 

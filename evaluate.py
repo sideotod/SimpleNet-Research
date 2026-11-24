@@ -1,6 +1,6 @@
 """Evaluate a saved SimpleNet checkpoint (HW2 addition; main.py is untouched).
 
-    python evaluate.py --run <run_dir> --data <mvtec_dir> --ckpt last
+    python evaluate.py --run <run_dir> --data <mvtec_dir> --ckpt last [--dataset mvtec2]
         [--classes screw bottle ...] [--bench] [--layer_analysis] [--feat_dump] [--save_seg]
         [--stage_analysis] [--knn_bench]
 
@@ -42,9 +42,13 @@ import metrics
 import simplenet
 import utils
 from datasets.mvtec import DatasetSplit, MVTecDataset
+from datasets.mvtec2 import MVTec2Dataset
 
 CLASSES = ["screw", "pill", "capsule", "carpet", "grid", "tile", "wood", "zipper", "cable",
            "toothbrush", "transistor", "metal_nut", "bottle", "hazelnut", "leather"]
+DATASETS = {"mvtec": (MVTecDataset, CLASSES),
+            "mvtec2": (MVTec2Dataset, ["can", "fabric", "fruit_jelly", "rice",
+                                       "sheet_metal", "vial", "wallplugs", "walnuts"])}
 
 # Same model settings as run_paper.sh / run_baseline.sh
 NET = dict(
@@ -82,8 +86,9 @@ def load_ckpt(net, path):
 
 def build_data(args, classname):
     kw = dict(resize=args.resize, imagesize=args.imagesize, seed=args.seed)
-    train_ds = MVTecDataset(args.data, classname=classname, split=DatasetSplit.TRAIN, **kw)
-    test_ds = MVTecDataset(args.data, classname=classname, split=DatasetSplit.TEST, **kw)
+    Dataset = DATASETS[args.dataset][0]
+    train_ds = Dataset(args.data, classname=classname, split=DatasetSplit.TRAIN, **kw)
+    test_ds = Dataset(args.data, classname=classname, split=DatasetSplit.TEST, **kw)
     loader = lambda ds: torch.utils.data.DataLoader(
         ds, batch_size=args.batch_size, shuffle=False, num_workers=args.workers, pin_memory=True)
     return train_ds, test_ds, loader(train_ds), loader(test_ds)
@@ -497,8 +502,8 @@ def write_summary(run_dir, ckpt):
     """Collect every eval_<ckpt>/eval.json of the run into one csv (+ Mean row)."""
     pattern = "eval_collapse_epoch_*" if ckpt == "collapse" else f"eval_{ckpt}"
     rows = []
-    for p in sorted(glob.glob(os.path.join(run_dir, "models", "0", "mvtec_*", pattern, "eval.json"))):
-        classname = p.split(os.sep)[-3].replace("mvtec_", "")
+    for p in sorted(glob.glob(os.path.join(run_dir, "models", "0", "*_*", pattern, "eval.json"))):
+        classname = p.split(os.sep)[-3].split("_", 1)[1]  # mvtec_<class> / mvtec2_<class>
         with open(p) as f:
             rows.append(flatten(classname, json.load(f)))
     if not rows:
@@ -515,9 +520,10 @@ def write_summary(run_dir, ckpt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="results/MVTecAD_Results/<log_group>/<run_name>")
-    ap.add_argument("--data", required=True, help="MVTec AD root")
+    ap.add_argument("--data", required=True, help="MVTec AD (or AD 2) root")
+    ap.add_argument("--dataset", default="mvtec", choices=list(DATASETS), help="mvtec | mvtec2")
     ap.add_argument("--ckpt", default="last", help="last | best | meta_epoch_010 | collapse")
-    ap.add_argument("--classes", nargs="+", default=CLASSES)
+    ap.add_argument("--classes", nargs="+", default=None, help="default: all classes of --dataset")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--batch_size", type=int, default=4)
@@ -538,10 +544,11 @@ def main():
     ap.add_argument("--bank_per_image", type=int, default=64)
     ap.add_argument("--n_vis", type=int, default=4)
     args = ap.parse_args()
+    args.classes = args.classes or DATASETS[args.dataset][1]
 
     device = utils.set_torch_device([args.gpu] if torch.cuda.is_available() else [])
     for classname in args.classes:
-        ckpt_dir = os.path.join(args.run, "models", "0", f"mvtec_{classname}")
+        ckpt_dir = os.path.join(args.run, "models", "0", f"{args.dataset}_{classname}")
         if args.ckpt == "collapse":
             ckpts = sorted(glob.glob(os.path.join(ckpt_dir, "collapse_epoch_*.pth")))
         else:

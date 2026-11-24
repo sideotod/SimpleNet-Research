@@ -46,8 +46,8 @@ plt.rcParams.update({
 
 
 def class_dirs(run):
-    dirs = sorted(glob.glob(os.path.join(run, "models", "0", "mvtec_*")))
-    return {os.path.basename(d).replace("mvtec_", ""): d for d in dirs}
+    dirs = sorted(glob.glob(os.path.join(run, "models", "0", "*_*")))  # mvtec_<class> / mvtec2_<class>
+    return {os.path.basename(d).split("_", 1)[1]: d for d in dirs}
 
 
 def load_history(d):
@@ -81,7 +81,7 @@ def results_table(run, classes, out):
     rows = []
     for c, d in classes.items():
         st = load_history(d)
-        key = f"mvtec_{c}"
+        key = os.path.basename(d)
         if st is None or key not in res.index:
             continue
         r, h = res.loc[key], st["history"]
