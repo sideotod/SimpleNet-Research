@@ -7,6 +7,9 @@ Reads results.csv, training_stats.json, tb/ event files and eval_* outputs, and 
     results.csv / .md       last vs best(oracle), last-10 mean±std, collapse count
     efficiency.csv / .md    training time / VRAM + inference (needs evaluate.py --bench)
     layer.csv / .md         layer2 / layer3 kNN analysis (needs evaluate.py --layer_analysis)
+    stage_summary.md, stage.csv, defect_size.md/.png, defect_type.csv
+                            E1: signal lost per stage / per defect size (needs --stage_analysis)
+    knn_summary.md, knn.csv E2: kNN vs SimpleNet accuracy / speed / memory (needs --knn_bench)
     epoch_auroc.png         I-AUROC per meta epoch, every class
     train_dynamics.png      loss / p_true / p_fake per iteration
     feature_dynamics.png    fa/* statistics per meta epoch (needs --feat_analysis)
@@ -72,6 +75,8 @@ def mark_collapses(ax, hist):
 
 # ---------------------------------------------------------------- tables
 def results_table(run, classes, out):
+    if not os.path.exists(os.path.join(run, "results.csv")):
+        return None
     res = pd.read_csv(os.path.join(run, "results.csv"), index_col=0)
     rows = []
     for c, d in classes.items():
@@ -150,6 +155,103 @@ def layer_table(classes, out):
     return df
 
 
+STAGES = [("backbone_knn", "backbone kNN"), ("adapter_knn", "adapter kNN"), ("dsc", "discriminator")]
+SIZE_BINS = [0, 0.005, 0.02, 0.08, 1.01]
+SIZE_NAMES = ["<0.5%", "0.5-2%", "2-8%", ">8%"]
+
+
+def load_eval(d, name):
+    p = os.path.join(d, "eval_last", name)
+    if not os.path.exists(p):
+        return None
+    with open(p) as f:
+        return json.load(f)
+
+
+def stage_tables(classes, out):
+    """E1: per-class csv + mean summary (rows = stage x smoothing)."""
+    rows, per_image = [], []
+    for c, d in classes.items():
+        st = load_eval(d, "stage.json")
+        if st is None:
+            continue
+        row = {"class": c}
+        for k, v in st["overall"].items():
+            row.update({f"{k} {m}": v[m] * 100 for m in ("i_auroc", "p_auroc", "pixel_ap")})
+        rows.append(row)
+        per_image += [{"class": c, **r} for r in st["per_image"]]
+    if not rows:
+        return
+    df = pd.DataFrame(rows)
+    df.to_csv(os.path.join(out, "stage.csv"), index=False)
+    mean = df.drop(columns="class").mean()
+    summary = []
+    for s, label in STAGES:
+        for sm in ("raw", "smooth"):
+            summary.append({"stage": label, "upsampling": "bilinear" if sm == "raw" else "bilinear + gaussian",
+                            "I-AUROC": mean[f"{s}_{sm} i_auroc"], "P-AUROC": mean[f"{s}_{sm} p_auroc"],
+                            "Pixel-AP": mean[f"{s}_{sm} pixel_ap"]})
+    save_table(pd.DataFrame(summary), out, "stage_summary")
+
+    # defect size: mean per-image AP per area bin (pooled over classes)
+    pi = pd.DataFrame(per_image)
+    pi["size"] = pd.cut(pi["area"], SIZE_BINS, labels=SIZE_NAMES, right=False)
+    pi.to_csv(os.path.join(out, "defect_images.csv"), index=False)
+    keys = [f"{s}_{sm}" for s, _ in STAGES for sm in ("raw", "smooth")]
+    size = pi.groupby("size", observed=False)[keys].mean() * 100
+    size.insert(0, "images", pi.groupby("size", observed=False).size())
+    save_table(size.reset_index(), out, "defect_size")
+    kind = pi.groupby(["class", "anomaly"])[keys].mean() * 100
+    kind.insert(0, "images", pi.groupby(["class", "anomaly"]).size())
+    kind.reset_index().to_csv(os.path.join(out, "defect_type.csv"), index=False)
+
+    series = [("backbone_knn_smooth", "backbone kNN", BLUE, "-"), ("adapter_knn_smooth", "adapter kNN", AQUA, "-"),
+              ("dsc_raw", "discriminator (no smoothing)", ORANGE, "--"),
+              ("dsc_smooth", "discriminator (SimpleNet)", ORANGE, "-")]
+    fig, ax = plt.subplots(figsize=(5.5, 3.4))
+    x = np.arange(len(SIZE_NAMES))
+    for key, label, color, ls in series:
+        ax.plot(x, size[key].values, ls, color=color, marker="o", ms=5, label=label)
+    ax.set_xticks(x, [f"{n}\n(n={int(k)})" for n, k in zip(SIZE_NAMES, size["images"].values)])
+    ax.set_xlabel("defect area / image area")
+    ax.set_ylabel("per-image Pixel-AP (%)")
+    ax.set_ylim(0, 100)
+    ax.legend(fontsize=8, loc="upper left")
+    ax.set_title("Localization vs defect size (last checkpoint, all classes)")
+    fig.tight_layout()
+    fig.savefig(os.path.join(out, "defect_size.png"))
+    plt.close(fig)
+
+
+def knn_table(classes, out):
+    """E2: memory-bank kNN vs SimpleNet (lean inference path): accuracy, speed, memory."""
+    rows = []
+    for c, d in classes.items():
+        kn, ev = load_eval(d, "knn.json"), load_eval(d, "eval.json")
+        if kn is None or ev is None:
+            continue
+        lean = ev.get("efficiency", {}).get("lean", {})
+        lean = {k: lean.get(k, np.nan) for k in ("fps", "latency_b1_ms", "peak_vram_mib")}
+        rows.append({"class": c, "method": "SimpleNet", "bank patches": 0,
+                     "storage (MiB)": kn["simplenet_param_mib"], "I-AUROC": ev["i_auroc"] * 100,
+                     "P-AUROC": ev["p_auroc"] * 100, "Pixel-AP": ev["pixel_ap"] * 100, "FPS": lean["fps"],
+                     "latency b1 (ms)": lean["latency_b1_ms"], "VRAM (MiB)": lean["peak_vram_mib"]})
+        for r, e in kn.items():
+            if not isinstance(e, dict):
+                continue
+            rows.append({"class": c, "method": f"kNN {float(r) * 100:g}%", "bank patches": e["bank_patches"],
+                         "storage (MiB)": e["bank_mib"], "I-AUROC": e["i_auroc"] * 100,
+                         "P-AUROC": e["p_auroc"] * 100, "Pixel-AP": e["pixel_ap"] * 100, "FPS": e["fps"],
+                         "latency b1 (ms)": e["latency_b1_ms"], "VRAM (MiB)": e["peak_vram_mib"]})
+    if not rows:
+        return
+    df = pd.DataFrame(rows)
+    df.to_csv(os.path.join(out, "knn.csv"), index=False)
+    order = list(dict.fromkeys(df["method"]))
+    summary = df.drop(columns="class").groupby("method", sort=False).mean().reindex(order).reset_index()
+    save_table(summary, out, "knn_summary")
+
+
 # ---------------------------------------------------------------- figures
 def epoch_auroc(classes, out):
     hists = {c: load_history(d) for c, d in classes.items()}
@@ -185,7 +287,7 @@ def train_dynamics(classes, focus, out):
     tags = ["loss", "p_true", "p_fake"]
     data = {}
     for c in focus:
-        if c not in classes:
+        if c not in classes or not os.path.isdir(os.path.join(classes[c], "tb")):
             continue
         acc = EventAccumulator(os.path.join(classes[c], "tb"), size_guidance={"scalars": 0})
         acc.Reload()
@@ -221,7 +323,8 @@ def feature_dynamics(classes, focus, out):
         return
     panels = [
         ("anomaly score (mean)", [(f"score_mean/{k}", k) for k in ("train", "good", "defect", "fake")]),
-        ("NN distance to train (after adapter)", [(f"nn_after/{k}", k) for k in ("good", "defect", "fake")]),
+        # nn_after/fake is left out: it always equals the noise norm (its own source patch is in the bank)
+        ("NN distance to train (after adapter)", [(f"nn_after/{k}", k) for k in ("good", "defect")]),
         ("patch AUROC: defect vs normal", [("auroc/defect_vs_good", "defect")]),
         ("relative weight change", [("weight_change/adapter", "adapter"), ("weight_change/dsc", "dsc")]),
     ]
@@ -287,7 +390,8 @@ def features_2d(classes, out, n_tsne=600, seed=0):
         fig, axes = plt.subplots(1, 2, figsize=(9, 3))
         for ax, prefix, title in ((axes[0], "score", "anomaly score  −D(x)"),
                                   (axes[1], "nn", "NN distance to normal train (after adapter)")):
-            vals = {k: z[f"{prefix}_{k}"] for k in ("train", "good", "defect", "fake") if f"{prefix}_{k}" in z}
+            sets = ("train", "good", "defect", "fake") if prefix == "score" else ("train", "good", "defect")
+            vals = {k: z[f"{prefix}_{k}"] for k in sets if f"{prefix}_{k}" in z}
             bins = np.linspace(min(v.min() for v in vals.values()), max(v.max() for v in vals.values()), 60)
             for k, v in vals.items():
                 label, color = SET_STYLE[k]
@@ -313,6 +417,8 @@ def main():
     results_table(args.run, classes, out)
     efficiency_table(args.run, classes, out)
     layer_table(classes, out)
+    stage_tables(classes, out)
+    knn_table(classes, out)
     epoch_auroc(classes, out)
     train_dynamics(classes, args.focus, out)
     feature_dynamics(classes, args.focus, out)

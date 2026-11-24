@@ -120,6 +120,8 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 | `make_figures.py` | 결과를 읽어 보고서용 표와 그림 생성 (GPU 불필요) |
 | `run_baseline.sh` | `run_paper.sh` + `--feat_analysis`, run 이름 `baseline` |
 | `run_eval.sh` | `last` 평가(전체), `best` 평가(지표만), 붕괴 checkpoint 평가, 그림 생성 |
+| `run_res288.sh` | **E4.** `run_paper.sh`에서 입력 해상도만 GitHub 설정(resize 329, crop 288 → patch 격자 36×36)으로 바꾼 학습, 이어서 `last` 평가(지표 + 효율)와 그림 생성. run 이름 `res288` |
+| `run_analysis.sh` | 추가 분석 E1(`--stage_analysis`), E2(`--knn_bench`) 실행 후 그림 생성. 기존 `eval.json` 항목은 유지하고 새 항목만 더한다 |
 
 **재현성:** `analysis.py`는 학습 쪽 난수 흐름을 건드리지 않는다. MVTec transform은 p=0이어도 torch RNG를 소비하므로, 분석은 모두 `torch.random.fork_rng` 안에서 `dataset[i]`로 이미지를 읽고 지역 생성기로만 샘플링한다. 같은 seed에서 `--feat_analysis`를 켜도 학습 수치가 끄고 돌린 것과 동일함을 확인했다.
 
@@ -174,6 +176,8 @@ $HOME/datasets/MVTec_ad/
 ```bash
 bash run_baseline.sh  # 논문 설정 + epoch별 분석 기록 (주 결과, run 이름 baseline)
 bash run_eval.sh      # baseline 평가 + 보고서용 표·그림
+bash run_analysis.sh  # 추가 분석 E1(단계별 신호 손실, 결함 크기), E2(kNN 비용) + 그림
+bash run_res288.sh    # E4: 해상도만 288로 바꾼 학습 + 평가 (run 이름 res288)
 bash run_paper.sh     # 논문 설정 (1차 실험, run 이름 run_paper)
 bash run_github.sh    # 공식 GitHub 설정 (비교용)
 ```
@@ -199,6 +203,8 @@ python evaluate.py --run results/MVTecAD_Results/simplenet_mvtec_paper/baseline 
 | `--layer_analysis` | layer2 / layer3 / layer2+3(SimpleNet embedding) feature로 kNN anomaly map을 만들어 I-AUROC, P-AUROC, Pixel AP 비교. PCA→RGB 시각화 저장 |
 | `--feat_dump` | PCA·t-SNE용 patch feature(adapter 전/후, 가짜 결함 포함)와 점수 저장 |
 | `--save_seg` | 원본 `save_segmentation_images()` 호출 |
+| `--stage_analysis` | **E1.** 같은 28×28 patch 격자를 ① backbone feature kNN, ② adapter 출력 kNN, ③ discriminator로 점수화하고, 각각 bilinear upsample만 한 지도와 Gaussian(σ=4)까지 적용한 지도를 비교해 localization 신호가 어느 단계에서 줄어드는지 측정. 결함 이미지마다 결함 면적 비율과 이미지별 Pixel AP도 기록(`stage.json`). kNN 저장소는 `--bank_per_image`개씩 샘플링 |
+| `--knn_bench` | **E2.** SimpleNet backbone feature(adapter 입력)로 memory bank kNN을 만들어 저장소 크기별(`--knn_ratios`, 기본 100% / 10% / 1%, PatchCore 방식 greedy coreset) 정확도, FPS, latency, VRAM, 저장소 크기를 측정(`knn.json`). 측정 방식은 `--bench`와 같음 |
 | `--classes` | 일부 클래스만 평가 (기본: 15개 전체) |
 
 ### 표·그림 (`make_figures.py`)
@@ -206,6 +212,9 @@ python evaluate.py --run results/MVTecAD_Results/simplenet_mvtec_paper/baseline 
 python make_figures.py --run results/MVTecAD_Results/simplenet_mvtec_paper/baseline
 ```
 `<run>/figures/`에 표(`results`, `efficiency`, `layer`의 csv와 md)와 그림(`epoch_auroc`, `train_dynamics`, `feature_dynamics`, `features_<class>`, `scores_<class>`)을 만든다.
+E1, E2 결과가 있으면 `stage_summary`(단계별 평균), `defect_size`(결함 크기 구간별, 표와 그림), `defect_type.csv`, `knn_summary`(kNN vs SimpleNet)도 만든다.
+
+가짜 결함의 최근접 거리(`nn_after/fake`)는 그림에서 뺐다. 가짜 결함의 원본 patch가 비교 대상에 들어 있어서 항상 noise 크기(0.015×√1536 ≈ 0.588)와 같기 때문이다.
 
 ### TensorBoard
 ```bash
@@ -238,6 +247,8 @@ results/MVTecAD_Results/<log_group>/<run_name>/
     │   ├── layer.json              # layer 분석
     │   ├── layer_vis/              # 이미지 | GT | PCA(RGB) | kNN map | SimpleNet map
     │   ├── features.npz            # PCA·t-SNE용 feature
+    │   ├── stage.json              # E1 단계별 / 결함 크기별 분석
+    │   ├── knn.json                # E2 kNN 정확도 / 속도 / 메모리
     │   └── output/                 # 원본 save_segmentation_images() 결과
     └── tb/                         # TensorBoard 로그
 ```

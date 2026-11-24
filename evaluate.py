@@ -2,6 +2,7 @@
 
     python evaluate.py --run <run_dir> --data <mvtec_dir> --ckpt last
         [--classes screw bottle ...] [--bench] [--layer_analysis] [--feat_dump] [--save_seg]
+        [--stage_analysis] [--knn_bench]
 
 For every class it loads <run_dir>/models/0/mvtec_<class>/<ckpt>.pth and writes
     mvtec_<class>/eval_<ckpt>/eval.json         metrics (+ efficiency with --bench)
@@ -9,6 +10,8 @@ For every class it loads <run_dir>/models/0/mvtec_<class>/<ckpt>.pth and writes
     mvtec_<class>/eval_<ckpt>/layer_vis/*.png   image | GT | PCA(RGB) | kNN maps | SimpleNet map
     mvtec_<class>/eval_<ckpt>/features.npz      patch features for PCA / t-SNE
     mvtec_<class>/eval_<ckpt>/output/*.png      original save_segmentation_images()
+    mvtec_<class>/eval_<ckpt>/stage.json        E1: where the localization signal is lost (+ per defect size)
+    mvtec_<class>/eval_<ckpt>/knn.json          E2: memory-bank kNN accuracy vs bank size / speed / memory
 and a summary <run_dir>/eval_<ckpt>.csv. results.csv from training is not touched.
 
 --ckpt collapse evaluates every collapse_epoch_*.pth of each class.
@@ -30,6 +33,7 @@ import pandas as pd
 import scipy.ndimage as ndimage
 import torch
 import torch.nn.functional as F
+from sklearn import metrics as skm
 from sklearn.decomposition import PCA
 
 import analysis
@@ -255,6 +259,149 @@ def layer_analysis(net, train_loader, test_loader, test_ds, sn_segs, out_dir, ar
     return result
 
 
+# ---------------------------------------------------------------- stage analysis (E1)
+SIZE_BINS = [0, 0.005, 0.02, 0.08, 1.01]  # defect area / image area
+SIZE_NAMES = ["<0.5%", "0.5-2%", "2-8%", ">8%"]
+SOURCES = ("backbone_knn", "adapter_knn", "dsc")  # backbone -> adapter -> discriminator
+
+
+def upsample(patch, size):
+    return F.interpolate(patch.unsqueeze(1), size=size, mode="bilinear",
+                         align_corners=False).squeeze(1).cpu().numpy()
+
+
+def pixel_metrics(segs, masks):
+    y = np.stack(masks).ravel().astype(int)
+    s = np.stack(segs).ravel()
+    return {"p_auroc": float(skm.roc_auc_score(y, s)), "pixel_ap": float(skm.average_precision_score(y, s))}
+
+
+@torch.no_grad()
+def stage_analysis(net, train_loader, test_loader, test_ds, args):
+    """Where does the localization signal get lost?
+    The same patch grid is scored by (1) kNN on backbone features, (2) kNN on adapter
+    outputs, (3) the discriminator; each map is upsampled with and without the Gaussian
+    smoothing of the original segmentor. Per defect image: area ratio and per-image AP."""
+    net.pre_projection.eval()
+    net.discriminator.eval()
+    adapt = (lambda x: net.pre_projection(x)) if net.pre_proj > 0 else (lambda x: x)
+    rng = np.random.RandomState(args.seed)
+    banks = {"backbone_knn": [], "adapter_knn": []}
+    for batch in train_loader:
+        emb, (h, w) = analysis.embed(net, batch["image"])
+        b = len(batch["image"])
+        idx = np.concatenate([i * h * w + rng.choice(h * w, min(args.bank_per_image, h * w), replace=False)
+                              for i in range(b)])
+        idx = torch.from_numpy(idx).to(net.device)
+        banks["backbone_knn"].append(emb[idx])
+        banks["adapter_knn"].append(adapt(emb)[idx])
+    banks = {k: torch.cat(v) for k, v in banks.items()}
+
+    sigma = net.anomaly_segmentor.smoothing
+    size = args.imagesize
+    scores = {s: [] for s in SOURCES}
+    maps = {(s, sm): [] for s in SOURCES for sm in ("raw", "smooth")}
+    labels, masks = [], []
+    for batch in test_loader:
+        emb, (h, w) = analysis.embed(net, batch["image"])
+        b = len(batch["image"])
+        q = adapt(emb)
+        patch = {"backbone_knn": analysis.nn_dist(emb, banks["backbone_knn"]),
+                 "adapter_knn": analysis.nn_dist(q, banks["adapter_knn"]),
+                 "dsc": -net.discriminator(q).reshape(-1)}
+        for s, v in patch.items():
+            v = v.reshape(b, h, w)
+            scores[s] += v.reshape(b, -1).max(1).values.cpu().tolist()
+            up = upsample(v, size)
+            maps[(s, "raw")] += list(up)
+            maps[(s, "smooth")] += [ndimage.gaussian_filter(m, sigma=sigma) for m in up]
+        labels += batch["is_anomaly"].tolist()
+        masks += [m[0] for m in batch["mask"].numpy()]
+
+    overall = {}
+    for s in SOURCES:
+        i_auroc = metrics.compute_imagewise_retrieval_metrics(scores[s], labels)["auroc"]
+        for sm in ("raw", "smooth"):
+            overall[f"{s}_{sm}"] = {"i_auroc": i_auroc, **pixel_metrics(maps[(s, sm)], masks)}
+
+    per_image = []
+    for i, (lab, m) in enumerate(zip(labels, masks)):
+        y = m.ravel().astype(int)  # same positive-pixel rule as metrics.py
+        if not lab or y.sum() == 0:
+            continue
+        rec = {"anomaly": test_ds.data_to_iterate[i][1], "area": float(y.mean())}
+        for (s, sm), v in maps.items():
+            rec[f"{s}_{sm}"] = float(skm.average_precision_score(y, v[i].ravel()))
+        per_image.append(rec)
+    return {"overall": overall, "per_image": per_image}
+
+
+# ---------------------------------------------------------------- kNN cost (E2)
+@torch.no_grad()
+def greedy_coreset(x, n, seed, proj_dim=128):
+    """PatchCore-style approximate greedy coreset (random projection to proj_dim)."""
+    if n >= len(x):
+        return torch.arange(len(x))
+    g = torch.Generator().manual_seed(seed)
+    z = x @ torch.randn(x.shape[1], proj_dim, generator=g).to(x.device)
+    sel = [int(torch.randint(len(x), (1,), generator=g))]
+    mind = torch.cdist(z, z[sel]).squeeze(1)
+    for _ in range(n - 1):
+        i = int(torch.argmax(mind))
+        sel.append(i)
+        mind = torch.minimum(mind, torch.cdist(z, z[i:i + 1]).squeeze(1))
+    return torch.tensor(sel)
+
+
+def knn_bench(net, train_loader, test_loader, test_ds, args):
+    """Memory-bank kNN on SimpleNet's backbone features (adapter input) with the same
+    upsampling + smoothing as SimpleNet: accuracy vs bank size, speed and memory."""
+    device = net.device
+    with torch.no_grad():
+        full = torch.cat([analysis.embed(net, b["image"])[0] for b in train_loader])
+    subsets = {}
+    for r in args.knn_ratios:
+        t0 = time.perf_counter()
+        idx = greedy_coreset(full, max(1, int(round(len(full) * r))), args.seed)
+        subsets[r] = (full[idx.to(full.device)].cpu(), time.perf_counter() - t0)
+    n_full = len(full)
+    del full
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    result = {"train_patches": n_full}
+    params = list(net.discriminator.parameters()) + (list(net.pre_projection.parameters()) if net.pre_proj > 0 else [])
+    result["simplenet_param_mib"] = sum(p.numel() * p.element_size() for p in params) / 1024 ** 2
+    for r, (bank_cpu, coreset_sec) in subsets.items():
+        bank = bank_cpu.to(device)
+
+        @torch.no_grad()
+        def fn(net, images, bank=bank):
+            emb, (h, w) = analysis.embed(net, images)
+            patch = analysis.nn_dist(emb, bank).reshape(len(images), h, w)
+            image_scores = patch.reshape(len(images), -1).max(1).values.cpu().numpy()
+            seg = [ndimage.gaussian_filter(s, sigma=net.anomaly_segmentor.smoothing)
+                   for s in upsample(patch, args.imagesize)]
+            return image_scores, seg
+
+        scores, segs, labels, masks = [], [], [], []
+        for batch in test_loader:
+            s, m = fn(net, batch["image"])
+            scores += s.tolist()
+            segs += m
+            labels += batch["is_anomaly"].tolist()
+            masks += [x[0] for x in batch["mask"].numpy()]
+        e = {"bank_patches": len(bank), "bank_mib": bank.numel() * bank.element_size() / 1024 ** 2,
+             "coreset_sec": coreset_sec,
+             "i_auroc": metrics.compute_imagewise_retrieval_metrics(scores, labels)["auroc"],
+             **pixel_metrics(segs, masks), **bench(net, fn, test_loader, test_ds, args)}
+        result[f"{r:g}"] = e
+        del bank
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+    return result
+
+
 # ---------------------------------------------------------------- feature dump (PCA / t-SNE)
 def feature_dump(net, train_ds, test_ds, path):
     cache = analysis.build_cache(net, train_ds, test_ds)
@@ -312,8 +459,22 @@ def evaluate_one(net, ckpt_path, data, args, run_bench):
         with open(os.path.join(out_dir, "layer.json"), "w") as f:
             json.dump(layer, f, indent=2)
         result["layer"] = layer
+    if args.stage_analysis:
+        stage = stage_analysis(net, train_loader, test_loader, test_ds, args)
+        with open(os.path.join(out_dir, "stage.json"), "w") as f:
+            json.dump(stage, f, indent=2)
+        result["stage"] = stage["overall"]
+    if args.knn_bench:
+        knn = knn_bench(net, train_loader, test_loader, test_ds, args)
+        with open(os.path.join(out_dir, "knn.json"), "w") as f:
+            json.dump(knn, f, indent=2)
+        result["knn"] = {k: v for k, v in knn.items() if isinstance(v, dict)}
 
-    with open(os.path.join(out_dir, "eval.json"), "w") as f:
+    path = os.path.join(out_dir, "eval.json")
+    if os.path.exists(path):  # keep results of earlier runs with other options (e.g. --bench)
+        with open(path) as f:
+            result = {**json.load(f), **result}
+    with open(path, "w") as f:
         json.dump(result, f, indent=2)
     return result
 
@@ -325,6 +486,10 @@ def flatten(classname, r):
         row.update({f"{path}_{k}": v for k, v in e.items()})
     for layer, e in r.get("layer", {}).items():
         row.update({f"{layer}_{k}": v for k, v in e.items()})
+    for stage, e in r.get("stage", {}).items():
+        row.update({f"stage_{stage}_{k}": v for k, v in e.items()})
+    for ratio, e in r.get("knn", {}).items():
+        row.update({f"knn{ratio}_{k}": v for k, v in e.items()})
     return row
 
 
@@ -363,6 +528,11 @@ def main():
     ap.add_argument("--layer_analysis", action="store_true")
     ap.add_argument("--feat_dump", action="store_true")
     ap.add_argument("--save_seg", action="store_true")
+    ap.add_argument("--stage_analysis", action="store_true",
+                    help="E1: backbone kNN / adapter kNN / discriminator maps, raw vs smoothed, per defect size")
+    ap.add_argument("--knn_bench", action="store_true", help="E2: memory-bank kNN accuracy / speed / memory")
+    ap.add_argument("--knn_ratios", type=float, nargs="+", default=[1.0, 0.1, 0.01],
+                    help="coreset ratios of the full train patch bank")
     ap.add_argument("--warmup", type=int, default=10)
     ap.add_argument("--n_latency", type=int, default=100)
     ap.add_argument("--bank_per_image", type=int, default=64)
