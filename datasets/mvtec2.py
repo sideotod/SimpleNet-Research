@@ -5,6 +5,9 @@ Differences from MVTec AD:
   - masks:  <class>/test_public/ground_truth/bad/<name>_mask.png
   - the whole image is resized to imagesize x imagesize (no center crop), because
     AD 2 defects can lie near the border. `resize` is ignored.
+  - the resized mask is binarized with > 0 (any overlap = defect). AD 2 defects are tiny
+    (can: 0.007% of the image), so the MVTec rule (bilinear + astype(int), i.e. == 1)
+    would erase them: e.g. can keeps 0 / 90 defect masks, fabric 36 / 90.
 """
 import os
 
@@ -17,6 +20,10 @@ _CLASSNAMES = ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "w
 _FOLDERS = {DatasetSplit.TRAIN: "train", DatasetSplit.VAL: "validation", DatasetSplit.TEST: "test_public"}
 
 
+def binarize(mask):
+    return (mask > 0).float()
+
+
 class MVTec2Dataset(MVTecDataset):
     def __init__(self, source, classname, resize=256, imagesize=256, **kwargs):
         super().__init__(source, classname, resize=resize, imagesize=imagesize, **kwargs)
@@ -26,7 +33,7 @@ class MVTec2Dataset(MVTecDataset):
             transforms.ToTensor(),
             transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
         ])
-        self.transform_mask = transforms.Compose([transforms.Resize(size), transforms.ToTensor()])
+        self.transform_mask = transforms.Compose([transforms.Resize(size), transforms.ToTensor(), binarize])
 
     def get_image_data(self):
         classnames = [c for c in self.classnames_to_use if c in _CLASSNAMES] or _CLASSNAMES

@@ -122,7 +122,7 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 | `run_baseline.sh` | `run_paper.sh` + `--feat_analysis`, run 이름 `baseline` |
 | `run_eval.sh` | `last` 평가(전체), `best` 평가(지표만), 붕괴 checkpoint 평가, 그림 생성 |
 | `run_res288.sh` | **E4.** `run_paper.sh`에서 입력 해상도만 GitHub 설정(resize 329, crop 288 → patch 격자 36×36)으로 바꾼 학습, 이어서 `last` 평가(지표 + 효율)와 그림 생성. run 이름 `res288` |
-| `datasets/mvtec2.py` | **E3.** MVTec AD 2 로더. `MVTecDataset`을 상속하고 경로와 전처리만 바꿈: test = `test_public`, mask = `test_public/ground_truth/bad/<name>_mask.png`, 이미지 전체를 `imagesize`×`imagesize`로 resize(center crop 없음, 가장자리 결함 보존, `resize` 무시) |
+| `datasets/mvtec2.py` | **E3.** MVTec AD 2 로더. `MVTecDataset`을 상속하고 경로와 전처리만 바꿈: test = `test_public`, mask = `test_public/ground_truth/bad/<name>_mask.png`, 이미지 전체를 `imagesize`×`imagesize`로 resize(center crop 없음, 가장자리 결함 보존, `resize` 무시). resize한 mask는 `> 0`으로 이진화. AD 2 결함은 매우 작아서(can 평균 면적 0.007%) MVTec 규칙(bilinear 후 `astype(int)`, 즉 값이 1인 픽셀만 결함)을 쓰면 결함이 사라짐(can 0/90장, fabric 36/90장만 남음) |
 | `run_ad2.sh` | **E3.** `run_paper.sh`와 같은 모델·학습으로 MVTec AD 2 8개 클래스 학습(256×256, 격자 32×32), 이어서 `last` 평가(지표 + 효율, `test_public`)와 그림 생성. 결과 `results/MVTecAD2_Results/simplenet_mvtec2/baseline` |
 | `run_analysis.sh` | 추가 분석 E1(`--stage_analysis`), E2(`--knn_bench`) 실행 후 그림 생성. 기존 `eval.json` 항목은 유지하고 새 항목만 더한다 |
 
