@@ -3,7 +3,11 @@ data/
 mvtec_anomaly_detection/
 
 # Experiment outputs
-results/
+results/**
+!results/**/
+!results/**/*.csv
+!results/**/*.json
+!results/**/*.md
 checkpoints/
 logs/*
 !logs/baseline.log

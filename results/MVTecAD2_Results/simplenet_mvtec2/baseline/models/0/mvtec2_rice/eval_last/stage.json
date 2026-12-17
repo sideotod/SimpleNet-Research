@@ -1,0 +1,936 @@
+{
+  "overall": {
+    "backbone_knn_raw": {
+      "i_auroc": 0.6746031746031745,
+      "p_auroc": 0.7703126971940177,
+      "pixel_ap": 0.03039457104097651
+    },
+    "backbone_knn_smooth": {
+      "i_auroc": 0.6746031746031745,
+      "p_auroc": 0.7781524153151178,
+      "pixel_ap": 0.033300990209266204
+    },
+    "adapter_knn_raw": {
+      "i_auroc": 0.6304232804232804,
+      "p_auroc": 0.7525210861319838,
+      "pixel_ap": 0.0253809200212774
+    },
+    "adapter_knn_smooth": {
+      "i_auroc": 0.6304232804232804,
+      "p_auroc": 0.759207047215324,
+      "pixel_ap": 0.02721095019066411
+    },
+    "dsc_raw": {
+      "i_auroc": 0.5891534391534391,
+      "p_auroc": 0.5814278013861207,
+      "pixel_ap": 0.003628506816109479
+    },
+    "dsc_smooth": {
+      "i_auroc": 0.5891534391534391,
+      "p_auroc": 0.585247263208737,
+      "pixel_ap": 0.0037890610442499447
+    }
+  },
+  "per_image": [
+    {
+      "anomaly": "bad",
+      "area": 0.0012054443359375,
+      "backbone_knn_raw": 0.0019549720701012687,
+      "backbone_knn_smooth": 0.0022837075470447834,
+      "adapter_knn_raw": 0.0014610121895706758,
+      "adapter_knn_smooth": 0.0018684402207346815,
+      "dsc_raw": 0.0010084917286700109,
+      "dsc_smooth": 0.0009238801211261099
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0012054443359375,
+      "backbone_knn_raw": 0.0035038900735931957,
+      "backbone_knn_smooth": 0.004145910441278977,
+      "adapter_knn_raw": 0.002812049223804126,
+      "adapter_knn_smooth": 0.003841031899561973,
+      "dsc_raw": 0.000990500085933734,
+      "dsc_smooth": 0.0008870571374774579
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0012054443359375,
+      "backbone_knn_raw": 0.005981834880410553,
+      "backbone_knn_smooth": 0.0064461852085051525,
+      "adapter_knn_raw": 0.005535976871334245,
+      "adapter_knn_smooth": 0.006362912539518844,
+      "dsc_raw": 0.0006946800878330217,
+      "dsc_smooth": 0.0006959828032857775
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0012054443359375,
+      "backbone_knn_raw": 0.11879547290894385,
+      "backbone_knn_smooth": 0.1668606237895463,
+      "adapter_knn_raw": 0.41794433749388793,
+      "adapter_knn_smooth": 0.6203256264205662,
+      "dsc_raw": 0.0026156965151465437,
+      "dsc_smooth": 0.004099707354287419
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0012054443359375,
+      "backbone_knn_raw": 0.0468925119320458,
+      "backbone_knn_smooth": 0.06418493361939796,
+      "adapter_knn_raw": 0.09668626583260427,
+      "adapter_knn_smooth": 0.10123145101235423,
+      "dsc_raw": 0.0009508964484058512,
+      "dsc_smooth": 0.0012053985196217023
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0012054443359375,
+      "backbone_knn_raw": 0.0070384914333536525,
+      "backbone_knn_smooth": 0.008081655677704936,
+      "adapter_knn_raw": 0.01000513446373941,
+      "adapter_knn_smooth": 0.012812124973375751,
+      "dsc_raw": 0.001728188956182798,
+      "dsc_smooth": 0.001422611242877099
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0010223388671875,
+      "backbone_knn_raw": 0.0016495975947235886,
+      "backbone_knn_smooth": 0.001473147084479188,
+      "adapter_knn_raw": 0.0011815396942587127,
+      "adapter_knn_smooth": 0.0010643615079815936,
+      "dsc_raw": 0.0008726122420412896,
+      "dsc_smooth": 0.000900357534054349
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0010223388671875,
+      "backbone_knn_raw": 0.001987993479881118,
+      "backbone_knn_smooth": 0.0018615621042621321,
+      "adapter_knn_raw": 0.0013810313904712138,
+      "adapter_knn_smooth": 0.0012061514735165714,
+      "dsc_raw": 0.0007407256422018821,
+      "dsc_smooth": 0.0007457569158818516
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0010223388671875,
+      "backbone_knn_raw": 0.0017066020827566802,
+      "backbone_knn_smooth": 0.0016870019450119685,
+      "adapter_knn_raw": 0.0014353633374494502,
+      "adapter_knn_smooth": 0.0012904540525007662,
+      "dsc_raw": 0.0006163694133305107,
+      "dsc_smooth": 0.0006108491569835212
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0010223388671875,
+      "backbone_knn_raw": 0.0011067578907503271,
+      "backbone_knn_smooth": 0.0011713363694424498,
+      "adapter_knn_raw": 0.0011352062172830329,
+      "adapter_knn_smooth": 0.001075739732293437,
+      "dsc_raw": 0.0030874558152778862,
+      "dsc_smooth": 0.0030344374453152977
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0010223388671875,
+      "backbone_knn_raw": 0.0012298864475457478,
+      "backbone_knn_smooth": 0.0012671580264990959,
+      "adapter_knn_raw": 0.0014831381990488984,
+      "adapter_knn_smooth": 0.0013184126770462387,
+      "dsc_raw": 0.0022540992799176046,
+      "dsc_smooth": 0.0021172993796083374
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0010223388671875,
+      "backbone_knn_raw": 0.001336547405453028,
+      "backbone_knn_smooth": 0.001272288617352688,
+      "adapter_knn_raw": 0.0010770211199849131,
+      "adapter_knn_smooth": 0.0009870131011110882,
+      "dsc_raw": 0.0006557245114287454,
+      "dsc_smooth": 0.0006415239168278755
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0113983154296875,
+      "backbone_knn_raw": 0.2012905643666636,
+      "backbone_knn_smooth": 0.1793808639507442,
+      "adapter_knn_raw": 0.1175475289897747,
+      "adapter_knn_smooth": 0.10489772761696226,
+      "dsc_raw": 0.01093555165240472,
+      "dsc_smooth": 0.010848429238777097
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0113983154296875,
+      "backbone_knn_raw": 0.15181141992863706,
+      "backbone_knn_smooth": 0.11353426459009446,
+      "adapter_knn_raw": 0.09370127995405306,
+      "adapter_knn_smooth": 0.08560239995514579,
+      "dsc_raw": 0.008970504415797312,
+      "dsc_smooth": 0.008475609267525663
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0113983154296875,
+      "backbone_knn_raw": 0.2721876447545284,
+      "backbone_knn_smooth": 0.2252327731634381,
+      "adapter_knn_raw": 0.08252012869224006,
+      "adapter_knn_smooth": 0.06711609466500248,
+      "dsc_raw": 0.008529964749805332,
+      "dsc_smooth": 0.008167195299602765
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.01141357421875,
+      "backbone_knn_raw": 0.0548056115017863,
+      "backbone_knn_smooth": 0.05236702393039315,
+      "adapter_knn_raw": 0.04937217105213941,
+      "adapter_knn_smooth": 0.04530872914231234,
+      "dsc_raw": 0.013438963442033968,
+      "dsc_smooth": 0.013342983707369268
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.01141357421875,
+      "backbone_knn_raw": 0.05586855864783896,
+      "backbone_knn_smooth": 0.04926384581793219,
+      "adapter_knn_raw": 0.041193390958332875,
+      "adapter_knn_smooth": 0.03487997746936298,
+      "dsc_raw": 0.0170119661001894,
+      "dsc_smooth": 0.017632452520895063
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0113983154296875,
+      "backbone_knn_raw": 0.09468387361471024,
+      "backbone_knn_smooth": 0.06261071582561463,
+      "adapter_knn_raw": 0.06463656066072712,
+      "adapter_knn_smooth": 0.055637038356410484,
+      "dsc_raw": 0.006954958930140038,
+      "dsc_smooth": 0.00667639164107028
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0022735595703125,
+      "backbone_knn_raw": 0.004751204598919038,
+      "backbone_knn_smooth": 0.002963473346760686,
+      "adapter_knn_raw": 0.0051363939991310986,
+      "adapter_knn_smooth": 0.00313514164060836,
+      "dsc_raw": 0.021224823557726986,
+      "dsc_smooth": 0.021245950436322894
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0022735595703125,
+      "backbone_knn_raw": 0.004950969909944754,
+      "backbone_knn_smooth": 0.003223544171706459,
+      "adapter_knn_raw": 0.005375052278744732,
+      "adapter_knn_smooth": 0.0033007452926158104,
+      "dsc_raw": 0.008608329137328162,
+      "dsc_smooth": 0.008678779520320319
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0022735595703125,
+      "backbone_knn_raw": 0.003747547062979393,
+      "backbone_knn_smooth": 0.0022435886052219692,
+      "adapter_knn_raw": 0.002561797606310445,
+      "adapter_knn_smooth": 0.001739283000662346,
+      "dsc_raw": 0.004742591113713527,
+      "dsc_smooth": 0.005378405610079481
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0022735595703125,
+      "backbone_knn_raw": 0.0023610675398110423,
+      "backbone_knn_smooth": 0.001885434142846993,
+      "adapter_knn_raw": 0.0021820097986123017,
+      "adapter_knn_smooth": 0.0017408134970142814,
+      "dsc_raw": 0.019559523831412674,
+      "dsc_smooth": 0.022620709469681415
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0022735595703125,
+      "backbone_knn_raw": 0.002095492547079572,
+      "backbone_knn_smooth": 0.0015761427887994424,
+      "adapter_knn_raw": 0.0016913325570130765,
+      "adapter_knn_smooth": 0.0014338324769859663,
+      "dsc_raw": 0.01883243772085066,
+      "dsc_smooth": 0.019840700033526365
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0022735595703125,
+      "backbone_knn_raw": 0.005302945239236009,
+      "backbone_knn_smooth": 0.0030728222583541335,
+      "adapter_knn_raw": 0.008554962609832595,
+      "adapter_knn_smooth": 0.003554485891395718,
+      "dsc_raw": 0.004114416078409878,
+      "dsc_smooth": 0.004316223823531183
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001312255859375,
+      "backbone_knn_raw": 0.001991022323205453,
+      "backbone_knn_smooth": 0.0021548985193734823,
+      "adapter_knn_raw": 0.004050235333337346,
+      "adapter_knn_smooth": 0.004172944855885519,
+      "dsc_raw": 0.0007701672826729126,
+      "dsc_smooth": 0.0007879403893509691
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001312255859375,
+      "backbone_knn_raw": 0.0017870067943998181,
+      "backbone_knn_smooth": 0.0019217396928176678,
+      "adapter_knn_raw": 0.004264252289182617,
+      "adapter_knn_smooth": 0.004186632230594459,
+      "dsc_raw": 0.0007491084664679318,
+      "dsc_smooth": 0.0007664771387520717
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001312255859375,
+      "backbone_knn_raw": 0.0017312780034015067,
+      "backbone_knn_smooth": 0.0018491590654423184,
+      "adapter_knn_raw": 0.0025154187803517265,
+      "adapter_knn_smooth": 0.0026710721850846573,
+      "dsc_raw": 0.0006796960859155074,
+      "dsc_smooth": 0.0006769599195924695
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001312255859375,
+      "backbone_knn_raw": 0.003730287766469921,
+      "backbone_knn_smooth": 0.0038914686246693765,
+      "adapter_knn_raw": 0.004475554223607139,
+      "adapter_knn_smooth": 0.005009549968156005,
+      "dsc_raw": 0.0008843024417739214,
+      "dsc_smooth": 0.0009169999193539967
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001312255859375,
+      "backbone_knn_raw": 0.003513886914837506,
+      "backbone_knn_smooth": 0.0036093520583006106,
+      "adapter_knn_raw": 0.003630189050160527,
+      "adapter_knn_smooth": 0.00401912332103003,
+      "dsc_raw": 0.000742567866035823,
+      "dsc_smooth": 0.0007343621114718435
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001312255859375,
+      "backbone_knn_raw": 0.0018926802812357054,
+      "backbone_knn_smooth": 0.0021261772568186587,
+      "adapter_knn_raw": 0.006561425451655243,
+      "adapter_knn_smooth": 0.006662067909656146,
+      "dsc_raw": 0.0007634996635336147,
+      "dsc_smooth": 0.0007822065834195851
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00164794921875,
+      "backbone_knn_raw": 0.003740840740117894,
+      "backbone_knn_smooth": 0.0033675211493026606,
+      "adapter_knn_raw": 0.0030717272747925193,
+      "adapter_knn_smooth": 0.0032000974053102305,
+      "dsc_raw": 0.0030517981907882573,
+      "dsc_smooth": 0.0038045404760088473
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00164794921875,
+      "backbone_knn_raw": 0.004089521773041848,
+      "backbone_knn_smooth": 0.0038484314303081956,
+      "adapter_knn_raw": 0.003840420186340235,
+      "adapter_knn_smooth": 0.003914221961570063,
+      "dsc_raw": 0.005488697877875398,
+      "dsc_smooth": 0.008458076075280607
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00164794921875,
+      "backbone_knn_raw": 0.001805244932762348,
+      "backbone_knn_smooth": 0.0017439559129545153,
+      "adapter_knn_raw": 0.0019120619780690947,
+      "adapter_knn_smooth": 0.0019646428719625295,
+      "dsc_raw": 0.0017908591628601656,
+      "dsc_smooth": 0.002345051338695693
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00164794921875,
+      "backbone_knn_raw": 0.0024326380881790886,
+      "backbone_knn_smooth": 0.002306351898716655,
+      "adapter_knn_raw": 0.002223913955633711,
+      "adapter_knn_smooth": 0.0021804960894493504,
+      "dsc_raw": 0.0011038405334602235,
+      "dsc_smooth": 0.0011728914761678965
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00164794921875,
+      "backbone_knn_raw": 0.002021456008668648,
+      "backbone_knn_smooth": 0.001990403752961213,
+      "adapter_knn_raw": 0.0022392585400282327,
+      "adapter_knn_smooth": 0.0022048310529581804,
+      "dsc_raw": 0.0011472784280892204,
+      "dsc_smooth": 0.001277975894658343
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00164794921875,
+      "backbone_knn_raw": 0.003014184343981368,
+      "backbone_knn_smooth": 0.0029743276894362283,
+      "adapter_knn_raw": 0.0035759612129398544,
+      "adapter_knn_smooth": 0.003464679793595495,
+      "dsc_raw": 0.00564023438443081,
+      "dsc_smooth": 0.009481070458828254
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.017822265625,
+      "backbone_knn_raw": 0.050939225222210394,
+      "backbone_knn_smooth": 0.06493175157704335,
+      "adapter_knn_raw": 0.03385940277376819,
+      "adapter_knn_smooth": 0.039726396289937974,
+      "dsc_raw": 0.01666850407976134,
+      "dsc_smooth": 0.01609725340772342
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.017822265625,
+      "backbone_knn_raw": 0.060629937462229784,
+      "backbone_knn_smooth": 0.07579206542770862,
+      "adapter_knn_raw": 0.03597810863596399,
+      "adapter_knn_smooth": 0.042104595146784426,
+      "dsc_raw": 0.018707383120319845,
+      "dsc_smooth": 0.018265699384285
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.017822265625,
+      "backbone_knn_raw": 0.039141684587958706,
+      "backbone_knn_smooth": 0.045667644989473975,
+      "adapter_knn_raw": 0.024355362369605373,
+      "adapter_knn_smooth": 0.026113104710427295,
+      "dsc_raw": 0.02440484891036504,
+      "dsc_smooth": 0.02606044217920794
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.017822265625,
+      "backbone_knn_raw": 0.1049465977099944,
+      "backbone_knn_smooth": 0.12060745287559663,
+      "adapter_knn_raw": 0.10230656318453912,
+      "adapter_knn_smooth": 0.11202914173289029,
+      "dsc_raw": 0.08490654731127772,
+      "dsc_smooth": 0.09837911283080797
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.017822265625,
+      "backbone_knn_raw": 0.08737218397801447,
+      "backbone_knn_smooth": 0.10416620503898039,
+      "adapter_knn_raw": 0.07767920721551785,
+      "adapter_knn_smooth": 0.08800648022147721,
+      "dsc_raw": 0.09274927079648286,
+      "dsc_smooth": 0.11446392953274975
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.017822265625,
+      "backbone_knn_raw": 0.07075917520321853,
+      "backbone_knn_smooth": 0.087935930663768,
+      "adapter_knn_raw": 0.04018012701854708,
+      "adapter_knn_smooth": 0.04795292143555738,
+      "dsc_raw": 0.018245661742656738,
+      "dsc_smooth": 0.017838450806696677
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0030517578125,
+      "backbone_knn_raw": 0.010582491199505457,
+      "backbone_knn_smooth": 0.01057346018041116,
+      "adapter_knn_raw": 0.011094466702725007,
+      "adapter_knn_smooth": 0.010817841038237,
+      "dsc_raw": 0.0030953947828043287,
+      "dsc_smooth": 0.0033222533884524758
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0030517578125,
+      "backbone_knn_raw": 0.016052347070708538,
+      "backbone_knn_smooth": 0.010918547711380984,
+      "adapter_knn_raw": 0.020274549869004125,
+      "adapter_knn_smooth": 0.012166784299330848,
+      "dsc_raw": 0.004810047106259627,
+      "dsc_smooth": 0.0056167060301183375
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0030517578125,
+      "backbone_knn_raw": 0.01810191612259102,
+      "backbone_knn_smooth": 0.018842893407554066,
+      "adapter_knn_raw": 0.014680378533164786,
+      "adapter_knn_smooth": 0.016830654664582206,
+      "dsc_raw": 0.008008402744660198,
+      "dsc_smooth": 0.010939204912386848
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0030517578125,
+      "backbone_knn_raw": 0.007580608569080603,
+      "backbone_knn_smooth": 0.008292153463122837,
+      "adapter_knn_raw": 0.007600306260914746,
+      "adapter_knn_smooth": 0.008308669023557883,
+      "dsc_raw": 0.006716656381418905,
+      "dsc_smooth": 0.008017858384324214
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0030517578125,
+      "backbone_knn_raw": 0.013198774931539847,
+      "backbone_knn_smooth": 0.015643976420833802,
+      "adapter_knn_raw": 0.011069853258644891,
+      "adapter_knn_smooth": 0.012950298804099503,
+      "dsc_raw": 0.005399018189602166,
+      "dsc_smooth": 0.0071355137789786156
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0030517578125,
+      "backbone_knn_raw": 0.015203321845070422,
+      "backbone_knn_smooth": 0.011152414630354667,
+      "adapter_knn_raw": 0.01909754812700109,
+      "adapter_knn_smooth": 0.012646922077940777,
+      "dsc_raw": 0.0049021907822844974,
+      "dsc_smooth": 0.005568311260601601
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00152587890625,
+      "backbone_knn_raw": 0.3234443271179844,
+      "backbone_knn_smooth": 0.23394276841558814,
+      "adapter_knn_raw": 0.33073023035967447,
+      "adapter_knn_smooth": 0.31200139637811897,
+      "dsc_raw": 0.0009575228037932423,
+      "dsc_smooth": 0.0009358637747947238
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00152587890625,
+      "backbone_knn_raw": 0.6525001618259404,
+      "backbone_knn_smooth": 0.6293433286654901,
+      "adapter_knn_raw": 0.6751492561035672,
+      "adapter_knn_smooth": 0.7081445907402218,
+      "dsc_raw": 0.002803168001504367,
+      "dsc_smooth": 0.002502990053105902
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00152587890625,
+      "backbone_knn_raw": 0.47878511961813003,
+      "backbone_knn_smooth": 0.5019379634078113,
+      "adapter_knn_raw": 0.5913620952955779,
+      "adapter_knn_smooth": 0.6154505183057932,
+      "dsc_raw": 0.0008379673375679467,
+      "dsc_smooth": 0.0008494762692728302
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00152587890625,
+      "backbone_knn_raw": 0.16293070905162657,
+      "backbone_knn_smooth": 0.1446173004740653,
+      "adapter_knn_raw": 0.14666510742090064,
+      "adapter_knn_smooth": 0.12368878251164583,
+      "dsc_raw": 0.0011584276523501134,
+      "dsc_smooth": 0.0014787279473043302
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00152587890625,
+      "backbone_knn_raw": 0.22519758003820115,
+      "backbone_knn_smooth": 0.1534689840251327,
+      "adapter_knn_raw": 0.24159241044327834,
+      "adapter_knn_smooth": 0.13656434761696637,
+      "dsc_raw": 0.0008782197449358988,
+      "dsc_smooth": 0.0009445379447545425
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.00152587890625,
+      "backbone_knn_raw": 0.6778443723815296,
+      "backbone_knn_smooth": 0.6845244613771883,
+      "adapter_knn_raw": 0.6121348462030645,
+      "adapter_knn_smooth": 0.652837876683242,
+      "dsc_raw": 0.004426605483781409,
+      "dsc_smooth": 0.003540907467729287
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008697509765625,
+      "backbone_knn_raw": 0.0036695535852419208,
+      "backbone_knn_smooth": 0.0036470500431972095,
+      "adapter_knn_raw": 0.0075889084827514405,
+      "adapter_knn_smooth": 0.00800424022206968,
+      "dsc_raw": 0.002151532649450176,
+      "dsc_smooth": 0.0023154885666207266
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008697509765625,
+      "backbone_knn_raw": 0.0034932394500259817,
+      "backbone_knn_smooth": 0.003201867574653546,
+      "adapter_knn_raw": 0.005511126223856052,
+      "adapter_knn_smooth": 0.006498378448090753,
+      "dsc_raw": 0.0014472086701443321,
+      "dsc_smooth": 0.0015631315189815476
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008697509765625,
+      "backbone_knn_raw": 0.004095147967636588,
+      "backbone_knn_smooth": 0.0038305144247691306,
+      "adapter_knn_raw": 0.005228671820675544,
+      "adapter_knn_smooth": 0.006018466200160649,
+      "dsc_raw": 0.002021928139124069,
+      "dsc_smooth": 0.002370427562526476
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008697509765625,
+      "backbone_knn_raw": 0.0007607280056714332,
+      "backbone_knn_smooth": 0.0008179297463723579,
+      "adapter_knn_raw": 0.0011751389747611009,
+      "adapter_knn_smooth": 0.0012045367224121522,
+      "dsc_raw": 0.0017491184320209928,
+      "dsc_smooth": 0.001619326430571139
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008697509765625,
+      "backbone_knn_raw": 0.0008038406549118367,
+      "backbone_knn_smooth": 0.0008386961816420381,
+      "adapter_knn_raw": 0.001299368325146796,
+      "adapter_knn_smooth": 0.0013663190631393234,
+      "dsc_raw": 0.0020227849558937788,
+      "dsc_smooth": 0.0025160013848582676
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008697509765625,
+      "backbone_knn_raw": 0.00228927267823196,
+      "backbone_knn_smooth": 0.0020854861541317665,
+      "adapter_knn_raw": 0.0026152601528065516,
+      "adapter_knn_smooth": 0.003082388517552073,
+      "dsc_raw": 0.0016530447666485797,
+      "dsc_smooth": 0.0018062493245222006
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001678466796875,
+      "backbone_knn_raw": 0.5639605844872011,
+      "backbone_knn_smooth": 0.5221621445254521,
+      "adapter_knn_raw": 0.3062085494613982,
+      "adapter_knn_smooth": 0.45259285896200296,
+      "dsc_raw": 0.0024756258387664785,
+      "dsc_smooth": 0.002242278048120716
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001678466796875,
+      "backbone_knn_raw": 0.4213824830469089,
+      "backbone_knn_smooth": 0.4221931719483142,
+      "adapter_knn_raw": 0.23459815390525546,
+      "adapter_knn_smooth": 0.41901005565172733,
+      "dsc_raw": 0.0014229666201588111,
+      "dsc_smooth": 0.001306237131834897
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001678466796875,
+      "backbone_knn_raw": 0.47576178213980413,
+      "backbone_knn_smooth": 0.3867145228731489,
+      "adapter_knn_raw": 0.2710986613978328,
+      "adapter_knn_smooth": 0.4112775053090466,
+      "dsc_raw": 0.000991244842329306,
+      "dsc_smooth": 0.0009578579406986121
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001678466796875,
+      "backbone_knn_raw": 0.22570523412586083,
+      "backbone_knn_smooth": 0.2990004511726582,
+      "adapter_knn_raw": 0.13764067713063605,
+      "adapter_knn_smooth": 0.26355617354473426,
+      "dsc_raw": 0.002754779594287028,
+      "dsc_smooth": 0.0024704234999557754
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001678466796875,
+      "backbone_knn_raw": 0.36984192644956865,
+      "backbone_knn_smooth": 0.3005557838973158,
+      "adapter_knn_raw": 0.23925499120764238,
+      "adapter_knn_smooth": 0.38733555059826785,
+      "dsc_raw": 0.0016807060049088384,
+      "dsc_smooth": 0.001459218436411868
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.001678466796875,
+      "backbone_knn_raw": 0.5325359960164615,
+      "backbone_knn_smooth": 0.4895068351364845,
+      "adapter_knn_raw": 0.23468913415505047,
+      "adapter_knn_smooth": 0.3877954929385419,
+      "dsc_raw": 0.0013225238521303512,
+      "dsc_smooth": 0.0012907179598915443
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0017852783203125,
+      "backbone_knn_raw": 0.0059545214712573135,
+      "backbone_knn_smooth": 0.00875411459812573,
+      "adapter_knn_raw": 0.0071098856027402724,
+      "adapter_knn_smooth": 0.011611598603863672,
+      "dsc_raw": 0.00151735573452712,
+      "dsc_smooth": 0.0014767318189506111
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0017852783203125,
+      "backbone_knn_raw": 0.004626028412606797,
+      "backbone_knn_smooth": 0.006117222542750468,
+      "adapter_knn_raw": 0.005638185946474435,
+      "adapter_knn_smooth": 0.008505693875284336,
+      "dsc_raw": 0.001359440635240427,
+      "dsc_smooth": 0.001318272252005103
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0017852783203125,
+      "backbone_knn_raw": 0.0037374068356370643,
+      "backbone_knn_smooth": 0.004610629275082091,
+      "adapter_knn_raw": 0.009912546157016904,
+      "adapter_knn_smooth": 0.012554555282930268,
+      "dsc_raw": 0.0009874148930278618,
+      "dsc_smooth": 0.0009752880098190772
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0017852783203125,
+      "backbone_knn_raw": 0.001954679095094295,
+      "backbone_knn_smooth": 0.00206923131502623,
+      "adapter_knn_raw": 0.0023833738159631844,
+      "adapter_knn_smooth": 0.002438830235752796,
+      "dsc_raw": 0.0011796396604866414,
+      "dsc_smooth": 0.001145964949247299
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0017852783203125,
+      "backbone_knn_raw": 0.0022339802953877043,
+      "backbone_knn_smooth": 0.00245374929029208,
+      "adapter_knn_raw": 0.003985145808111773,
+      "adapter_knn_smooth": 0.004029458897021175,
+      "dsc_raw": 0.0012890052105740714,
+      "dsc_smooth": 0.0012562387264152149
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0017852783203125,
+      "backbone_knn_raw": 0.0040409127353530855,
+      "backbone_knn_smooth": 0.004898458624962496,
+      "adapter_knn_raw": 0.004728292410383096,
+      "adapter_knn_smooth": 0.006087495904052277,
+      "dsc_raw": 0.0010868448063163809,
+      "dsc_smooth": 0.0010514915968756287
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0071258544921875,
+      "backbone_knn_raw": 0.10993293705817703,
+      "backbone_knn_smooth": 0.15760106152944356,
+      "adapter_knn_raw": 0.13082614012017282,
+      "adapter_knn_smooth": 0.17947234864553122,
+      "dsc_raw": 0.00858987457519407,
+      "dsc_smooth": 0.008218256618072205
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0071258544921875,
+      "backbone_knn_raw": 0.11332713131075241,
+      "backbone_knn_smooth": 0.1592918329391178,
+      "adapter_knn_raw": 0.12143329209530382,
+      "adapter_knn_smooth": 0.17391797472137277,
+      "dsc_raw": 0.009469175911077776,
+      "dsc_smooth": 0.00852441811975938
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0071258544921875,
+      "backbone_knn_raw": 0.17216716658130155,
+      "backbone_knn_smooth": 0.25228233273202005,
+      "adapter_knn_raw": 0.18901500668740986,
+      "adapter_knn_smooth": 0.2609992288324844,
+      "dsc_raw": 0.010320296052914837,
+      "dsc_smooth": 0.009168223899091589
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0071258544921875,
+      "backbone_knn_raw": 0.19796526365338565,
+      "backbone_knn_smooth": 0.22291985895043864,
+      "adapter_knn_raw": 0.19973529318334998,
+      "adapter_knn_smooth": 0.22140087784270956,
+      "dsc_raw": 0.022091257012683992,
+      "dsc_smooth": 0.02316447078278286
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0071258544921875,
+      "backbone_knn_raw": 0.22349035766675623,
+      "backbone_knn_smooth": 0.2464326131926954,
+      "adapter_knn_raw": 0.229200132786471,
+      "adapter_knn_smooth": 0.25614209275321725,
+      "dsc_raw": 0.021389771854903983,
+      "dsc_smooth": 0.02166187622265737
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0071258544921875,
+      "backbone_knn_raw": 0.11290477245456668,
+      "backbone_knn_smooth": 0.16303966012121293,
+      "adapter_knn_raw": 0.12222531179653709,
+      "adapter_knn_smooth": 0.173078330485035,
+      "dsc_raw": 0.008775709671127896,
+      "dsc_smooth": 0.0077276239500508985
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008544921875,
+      "backbone_knn_raw": 0.0006402957030869179,
+      "backbone_knn_smooth": 0.000691723594042792,
+      "adapter_knn_raw": 0.0005790721762464914,
+      "adapter_knn_smooth": 0.0006184315946321469,
+      "dsc_raw": 0.0009075321670326455,
+      "dsc_smooth": 0.0010205799740641637
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008544921875,
+      "backbone_knn_raw": 0.0008490348034945895,
+      "backbone_knn_smooth": 0.0009285539126736009,
+      "adapter_knn_raw": 0.0007290466573107948,
+      "adapter_knn_smooth": 0.0007998938415704011,
+      "dsc_raw": 0.0009646069720581304,
+      "dsc_smooth": 0.0009890608312735016
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008544921875,
+      "backbone_knn_raw": 0.0008474311926377407,
+      "backbone_knn_smooth": 0.000941094728181612,
+      "adapter_knn_raw": 0.0007376151438433704,
+      "adapter_knn_smooth": 0.0008530533744158464,
+      "dsc_raw": 0.0008279774273845425,
+      "dsc_smooth": 0.0008386618915808731
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008544921875,
+      "backbone_knn_raw": 0.0005674521237279578,
+      "backbone_knn_smooth": 0.0005929749569228601,
+      "adapter_knn_raw": 0.0005195563177699034,
+      "adapter_knn_smooth": 0.0005447752267278217,
+      "dsc_raw": 0.0005057844831491895,
+      "dsc_smooth": 0.000503041782896301
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008544921875,
+      "backbone_knn_raw": 0.0005945174028936103,
+      "backbone_knn_smooth": 0.0006335069851432144,
+      "adapter_knn_raw": 0.0005495856605244002,
+      "adapter_knn_smooth": 0.0005897935448234228,
+      "dsc_raw": 0.0005398649554100904,
+      "dsc_smooth": 0.0005443353332779633
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0008544921875,
+      "backbone_knn_raw": 0.0008929093461215274,
+      "backbone_knn_smooth": 0.0010002681199251474,
+      "adapter_knn_raw": 0.0007600603004640364,
+      "adapter_knn_smooth": 0.0008482237755656541,
+      "dsc_raw": 0.0007344804200648314,
+      "dsc_smooth": 0.0007084012017588529
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0023345947265625,
+      "backbone_knn_raw": 0.033222541132175515,
+      "backbone_knn_smooth": 0.029368034721708274,
+      "adapter_knn_raw": 0.049614001315864055,
+      "adapter_knn_smooth": 0.05610442421635562,
+      "dsc_raw": 0.002289546049250394,
+      "dsc_smooth": 0.0022059115504899154
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0023345947265625,
+      "backbone_knn_raw": 0.04565812482206233,
+      "backbone_knn_smooth": 0.041766303717072184,
+      "adapter_knn_raw": 0.0719453377722609,
+      "adapter_knn_smooth": 0.0909836459537235,
+      "dsc_raw": 0.004159270202799777,
+      "dsc_smooth": 0.004170775363966768
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0023345947265625,
+      "backbone_knn_raw": 0.009575668158231292,
+      "backbone_knn_smooth": 0.010704703030485605,
+      "adapter_knn_raw": 0.012282539305539833,
+      "adapter_knn_smooth": 0.014741954429484987,
+      "dsc_raw": 0.0036764067670167775,
+      "dsc_smooth": 0.003706098782055801
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0023345947265625,
+      "backbone_knn_raw": 0.055281849630366656,
+      "backbone_knn_smooth": 0.07797663708747964,
+      "adapter_knn_raw": 0.11302117086182743,
+      "adapter_knn_smooth": 0.12668250562263786,
+      "dsc_raw": 0.0018778358573396897,
+      "dsc_smooth": 0.002111460635484151
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0023345947265625,
+      "backbone_knn_raw": 0.057494170532832164,
+      "backbone_knn_smooth": 0.10916941047299507,
+      "adapter_knn_raw": 0.08469873641599603,
+      "adapter_knn_smooth": 0.10933334263474258,
+      "dsc_raw": 0.0021436014592846235,
+      "dsc_smooth": 0.002360460874663971
+    },
+    {
+      "anomaly": "bad",
+      "area": 0.0023345947265625,
+      "backbone_knn_raw": 0.07567177951844736,
+      "backbone_knn_smooth": 0.08088248530208662,
+      "adapter_knn_raw": 0.10528818984122025,
+      "adapter_knn_smooth": 0.14414907920757253,
+      "dsc_raw": 0.01639298673106296,
+      "dsc_smooth": 0.019796685415460327
+    }
+  ]
+}
