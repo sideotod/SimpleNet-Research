@@ -8,6 +8,7 @@ results/**
 !results/**/*.csv
 !results/**/*.json
 !results/**/*.md
+!results/**/synthetic_features/**/*.png
 checkpoints/
 logs/*
 !logs/baseline.log
@@ -16,6 +17,7 @@ logs/*
 !logs/analysis.log
 !logs/res288.log
 !logs/ad2.log
+!logs/limit_analysis/
 runs/
 
 # Model weights

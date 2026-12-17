@@ -1,0 +1,40 @@
+{
+  "ckpt": "last",
+  "i_auroc": 1.0,
+  "p_auroc": 0.9773048111565349,
+  "pro": 0.9136809835129727,
+  "pixel_ap": 0.673843351939631,
+  "aupro_030_standard": 0.9057861773593359,
+  "stage": {
+    "backbone_knn_raw": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9829639968817229,
+      "pixel_ap": 0.7693201324091379
+    },
+    "backbone_knn_smooth": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9833351593902805,
+      "pixel_ap": 0.7737796400421972
+    },
+    "adapter_knn_raw": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9828311557118705,
+      "pixel_ap": 0.7705626954290167
+    },
+    "adapter_knn_smooth": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9832885162247967,
+      "pixel_ap": 0.776439925342439
+    },
+    "dsc_raw": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.97763129175188,
+      "pixel_ap": 0.6773025949202894
+    },
+    "dsc_smooth": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9773048111454434,
+      "pixel_ap": 0.6738433608860056
+    }
+  }
+}
