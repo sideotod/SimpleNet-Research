@@ -11,6 +11,7 @@ results/**
 checkpoints/
 logs/*
 !logs/baseline.log
+!logs/train_paper.log
 !logs/eval.log
 !logs/analysis.log
 !logs/res288.log

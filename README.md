@@ -55,6 +55,21 @@ SimpleNet 공식 코드를 기반으로, **원 코드의 동작은 최대한 유
 - Learning rate: Adapter 1e-4, Discriminator 2e-4
 - Seed: 0
 
+### run_paper와 baseline
+
+논문 설정 학습은 두 번 돌렸고, 두 run의 결과는 같다.
+
+| | `run_paper` | `baseline` |
+|---|---|---|
+| 스크립트 | `run_paper.sh` | `run_baseline.sh` (= `run_paper.sh` + `--feat_analysis`) |
+| 목적 | 논문 설정 재현 (1차 실험) | 같은 재현 + epoch별 분석 기록. 이후 모든 분석의 기준 |
+| 학습 동작 | 논문 설정 | 동일 (분석은 학습 난수 흐름 밖에서 실행) |
+| 결과 위치 | `results/MVTecAD_Results/simplenet_mvtec_paper/run_paper/` (지표와 학습 기록만) | `.../baseline/` (지표, 평가·분석 결과, 그림) |
+| 로그 | `logs/train_paper.log` | `logs/baseline.log` |
+| 보고서 표의 근거 | 아니오 | 예 |
+
+15개 클래스 모두에서 best와 last의 I-AUROC, P-AUROC, AUPRO, Pixel-AP(`results.csv`의 8개 열)가 두 run에서 정확히 같다(최대 차이 0.0, last 평균 I-AUROC 97.71, Pixel-AP 48.96). 학습 시간과 peak VRAM만 다르다. `--feat_analysis`가 분석을 추가로 실행하기 때문이다. `training_stats.json`의 history에는 `baseline`에만 `collapse`, `feature_analysis` 항목이 더 있다. 따라서 `run_paper`는 분석 코드가 학습 결과에 영향을 주지 않고, 같은 seed에서 결과가 재현된다는 근거로 남겨 둔다.
+
 ### 평가 지표
 
 - 주 지표: **I-AUROC, P-AUROC** (논문과 비교)
@@ -287,6 +302,11 @@ results/MVTecAD_Results/<log_group>/<run_name>/
 ## Acknowledgement
 
 Thanks for great inspiration from [PatchCore](https://github.com/amazon-science/patchcore-inspection)
+
+## 로그와 결과 위치
+
+- `logs/`: 학습과 평가 로그. `baseline.log`(주 결과), `train_paper.log`(`run_paper`), `res288.log`, `ad2.log`, `eval.log`, `analysis.log`.
+- `results/`: 지표, 설정, 학습 기록, 분석 결과(csv, json, md)만 저장소에 둔다. 체크포인트(`.pth`), TensorBoard 기록, feature 덤프(`.npz`), 이미지(`.png`)는 크기 때문에 제외했다(`.gitignore` 참고).
 
 ## License
 
