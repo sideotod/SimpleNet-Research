@@ -1,0 +1,127 @@
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+screw        last                         I-AUROC 0.8701  P-AUROC 0.9835  PRO 0.9238  Pixel-AP 0.1995
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+pill         last                         I-AUROC 0.9643  P-AUROC 0.9795  PRO 0.9087  Pixel-AP 0.8048
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+capsule      last                         I-AUROC 0.9629  P-AUROC 0.9872  PRO 0.9124  Pixel-AP 0.3855
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+carpet       last                         I-AUROC 0.9767  P-AUROC 0.9748  PRO 0.9034  Pixel-AP 0.3949
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+grid         last                         I-AUROC 0.9841  P-AUROC 0.9796  PRO 0.9310  Pixel-AP 0.2284
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+tile         last                         I-AUROC 0.9874  P-AUROC 0.9451  PRO 0.8842  Pixel-AP 0.6118
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+wood         last                         I-AUROC 0.9860  P-AUROC 0.9176  PRO 0.7174  Pixel-AP 0.3871
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+zipper       last                         I-AUROC 0.9979  P-AUROC 0.9830  PRO 0.9369  Pixel-AP 0.5420
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+cable        last                         I-AUROC 0.9355  P-AUROC 0.9572  PRO 0.8482  Pixel-AP 0.5587
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+toothbrush   last                         I-AUROC 0.9972  P-AUROC 0.9843  PRO 0.9043  Pixel-AP 0.3910
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+transistor   last                         I-AUROC 0.9950  P-AUROC 0.9728  PRO 0.8929  Pixel-AP 0.6887
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+metal_nut    last                         I-AUROC 0.9995  P-AUROC 0.9746  PRO 0.8567  Pixel-AP 0.8014
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+bottle       last                         I-AUROC 1.0000  P-AUROC 0.9733  PRO 0.8974  Pixel-AP 0.6081
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+hazelnut     last                         I-AUROC 1.0000  P-AUROC 0.9790  PRO 0.8790  Pixel-AP 0.4312
+leather      last                         I-AUROC 1.0000  P-AUROC 0.9870  PRO 0.9535  Pixel-AP 0.3108
+summary: results/MVTecAD_Results/simplenet_mvtec_paper/baseline/eval_last.csv
+figures -> results/MVTecAD_Results/simplenet_mvtec_paper/baseline/figures
+   defect_images.csv
+   defect_size.csv
+   defect_size.md
+   defect_size.png
+   defect_type.csv
+   efficiency.csv
+   efficiency.md
+   epoch_auroc.png
+   feature_dynamics.png
+   features_bottle.png
+   features_cable.png
+   features_capsule.png
+   features_carpet.png
+   features_grid.png
+   features_hazelnut.png
+   features_leather.png
+   features_metal_nut.png
+   features_pill.png
+   features_screw.png
+   features_tile.png
+   features_toothbrush.png
+   features_transistor.png
+   features_wood.png
+   features_zipper.png
+   knn.csv
+   knn_summary.csv
+   knn_summary.md
+   layer.csv
+   layer.md
+   results.csv
+   results.md
+   scores_bottle.png
+   scores_cable.png
+   scores_capsule.png
+   scores_carpet.png
+   scores_grid.png
+   scores_hazelnut.png
+   scores_leather.png
+   scores_metal_nut.png
+   scores_pill.png
+   scores_screw.png
+   scores_tile.png
+   scores_toothbrush.png
+   scores_transistor.png
+   scores_wood.png
+   scores_zipper.png
+   stage.csv
+   stage_summary.csv
+   stage_summary.md
+   train_dynamics.png

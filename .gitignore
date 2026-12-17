@@ -5,7 +5,12 @@ mvtec_anomaly_detection/
 # Experiment outputs
 results/
 checkpoints/
-logs/
+logs/*
+!logs/baseline.log
+!logs/eval.log
+!logs/analysis.log
+!logs/res288.log
+!logs/ad2.log
 runs/
 
 # Model weights
