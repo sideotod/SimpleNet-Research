@@ -33,3 +33,7 @@ __pycache__/
 
 # Credentials
 .env
+
+# Final report logs only
+!logs/final/
+!logs/ad2_final/

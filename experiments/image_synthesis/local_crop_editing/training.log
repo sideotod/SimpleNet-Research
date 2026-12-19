@@ -1,0 +1,220 @@
+2026-12-16 18:46:23 KST START cls=cable step=gen
+GEN_INIT cls=cable n_train=224 target=200 max_j=3 max_nN=1800 max_nD=1000 max_wall=2700.0
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.43s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.23s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.26s/it]
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  67%|██████▋   | 2/3 [00:00<00:00, 14.26it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  1.96it/s]
+FLUX_LOADED cls=cable sec=12.19
+GEN cls=cable keep=1/200 N=1 D=1 tag=1_32 src=28 c=7.72 p36=5 wall=16s
+GEN cls=cable keep=20/200 N=39 D=39 tag=0_64 src=34 c=8.16 p36=6 wall=141s
+GEN cls=cable keep=40/200 N=67 D=67 tag=1_48 src=175 c=5.56 p36=3 wall=235s
+GEN cls=cable keep=60/200 N=97 D=97 tag=3_64 src=77 c=6.52 p36=15 wall=336s
+GEN cls=cable keep=80/200 N=128 D=127 tag=0_32 src=174 c=2.78 p36=3 wall=438s
+GEN cls=cable keep=100/200 N=154 D=153 tag=2_32 src=6 c=3.00 p36=3 wall=525s
+GEN cls=cable keep=120/200 N=181 D=180 tag=1_32 src=117 c=4.53 p36=2 wall=616s
+GEN cls=cable keep=140/200 N=213 D=212 tag=3_48 src=168 c=7.59 p36=6 wall=723s
+GEN cls=cable keep=160/200 N=248 D=247 tag=0_48 src=119 c=2.70 p36=3 wall=839s
+GEN cls=cable keep=180/200 N=274 D=273 tag=1_32 src=157 c=3.73 p36=8 wall=927s
+GEN cls=cable keep=200/200 N=306 D=305 tag=3_32 src=47 c=5.42 p36=1 wall=1034s
+GEN_DONE cls=cable kept=200/200 uniq_src=200/224 N=306 D=305 pass_rate=65.6% wall=1034.0s
+2026-12-16 19:03:43 KST END cls=cable step=gen rc=0
+2026-12-16 19:03:43 KST START cls=cable step=inspect
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+INSPECT_WRN50_LOADED cls=cable n=200 sec=3.19
+INSPECT_DONE cls=cable kept=200 high=200 (100.0%) cos_mean=0.997738 cos_min=0.994156 p36_mean=4.615 pink_max=0.0000 wall=17.0s
+2026-12-16 19:04:01 KST END cls=cable step=inspect rc=0
+2026-12-16 19:04:01 KST START cls=cable step=cache_bank
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+CACHE_BANK_DONE cls=cable n_x=224 n_hn=200 pairs=200 patches=923 rad=1.8245 sec=20.8
+2026-12-16 19:04:23 KST END cls=cable step=cache_bank rc=0
+2026-12-16 19:04:23 KST START cls=cable step=train
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+TRAIN cls=cable ep=01/40 sec=1.55 loss=0.4919 real=0.0660 fake=0.3757
+TRAIN cls=cable ep=10/40 sec=0.97 loss=0.0361 real=0.0037 fake=0.0247
+TRAIN cls=cable ep=20/40 sec=0.98 loss=0.0157 real=0.0016 fake=0.0119
+TRAIN cls=cable ep=30/40 sec=0.98 loss=0.0103 real=0.0010 fake=0.0083
+TRAIN cls=cable ep=40/40 sec=0.97 loss=0.0074 real=0.0007 fake=0.0057
+2026-12-16 19:05:07 KST END cls=cable step=train rc=0
+2026-12-16 19:05:07 KST START cls=cable step=eval
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+EVAL cls=cable ep=21 sec=9.55 i_auc=82.61 p_auc=84.56 pap=27.58 pro=-
+EVAL cls=cable ep=22 sec=9.70 i_auc=83.02 p_auc=85.55 pap=29.77 pro=-
+EVAL cls=cable ep=23 sec=9.64 i_auc=81.18 p_auc=83.99 pap=26.44 pro=-
+EVAL cls=cable ep=24 sec=9.64 i_auc=83.38 p_auc=85.76 pap=31.32 pro=-
+EVAL cls=cable ep=25 sec=9.83 i_auc=81.95 p_auc=85.01 pap=28.79 pro=-
+EVAL cls=cable ep=26 sec=9.83 i_auc=82.25 p_auc=85.57 pap=28.97 pro=-
+EVAL cls=cable ep=27 sec=10.09 i_auc=82.07 p_auc=85.36 pap=29.23 pro=-
+EVAL cls=cable ep=28 sec=9.95 i_auc=81.67 p_auc=84.87 pap=29.27 pro=-
+EVAL cls=cable ep=29 sec=10.06 i_auc=81.60 p_auc=85.84 pap=29.50 pro=-
+EVAL cls=cable ep=30 sec=9.78 i_auc=82.33 p_auc=85.25 pap=29.29 pro=-
+EVAL cls=cable ep=31 sec=10.12 i_auc=81.80 p_auc=85.59 pap=29.04 pro=-
+EVAL cls=cable ep=32 sec=9.92 i_auc=83.77 p_auc=85.44 pap=29.93 pro=-
+EVAL cls=cable ep=33 sec=10.09 i_auc=82.42 p_auc=84.98 pap=29.68 pro=-
+EVAL cls=cable ep=34 sec=10.24 i_auc=83.23 p_auc=85.44 pap=30.98 pro=-
+EVAL cls=cable ep=35 sec=10.05 i_auc=82.18 p_auc=85.38 pap=31.48 pro=-
+EVAL cls=cable ep=36 sec=25.70 i_auc=82.23 p_auc=84.47 pap=29.86 pro=76.47
+EVAL cls=cable ep=37 sec=25.09 i_auc=82.38 p_auc=85.04 pap=31.33 pro=77.09
+EVAL cls=cable ep=38 sec=25.65 i_auc=81.88 p_auc=84.99 pap=30.18 pro=77.13
+EVAL cls=cable ep=39 sec=25.26 i_auc=80.77 p_auc=85.02 pap=29.94 pro=77.29
+EVAL cls=cable ep=40 sec=25.23 i_auc=82.46 p_auc=86.05 pap=31.56 pro=77.20
+EVAL_DONE cls=cable wall=282.6s ep40={'epoch': 40, 'i_auroc': 0.824588, 'pixel_auroc': 0.860518, 'pixel_ap': 0.315645, 'pro': 0.771955}
+2026-12-16 19:09:51 KST END cls=cable step=eval rc=0
+2026-12-16 19:09:51 KST CLASS_DONE cls=cable
+2026-12-16 19:09:51 KST START cls=leather step=gen
+GEN_INIT cls=leather n_train=245 target=200 max_j=3 max_nN=1800 max_nD=1000 max_wall=2700.0
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:01,  1.20it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00,  3.25it/s]
+FLUX_LOADED cls=leather sec=10.61
+GEN cls=leather keep=1/200 N=1 D=1 tag=1_32 src=28 c=3.27 p36=6 wall=14s
+GEN cls=leather keep=20/200 N=21 D=21 tag=3_48 src=126 c=3.80 p36=3 wall=81s
+GEN cls=leather keep=40/200 N=43 D=43 tag=0_32 src=43 c=3.16 p36=5 wall=155s
+GEN cls=leather keep=60/200 N=67 D=67 tag=1_48 src=213 c=3.95 p36=9 wall=235s
+GEN cls=leather keep=80/200 N=90 D=90 tag=3_32 src=133 c=3.20 p36=1 wall=311s
+GEN cls=leather keep=100/200 N=110 D=110 tag=0_32 src=48 c=3.80 p36=3 wall=378s
+GEN cls=leather keep=120/200 N=136 D=136 tag=3_64 src=180 c=3.92 p36=11 wall=465s
+GEN cls=leather keep=140/200 N=157 D=157 tag=3_32 src=18 c=3.03 p36=5 wall=535s
+GEN cls=leather keep=160/200 N=182 D=182 tag=2_48 src=56 c=3.48 p36=12 wall=618s
+GEN cls=leather keep=180/200 N=205 D=205 tag=3_32 src=237 c=4.92 p36=6 wall=695s
+GEN cls=leather keep=200/200 N=229 D=229 tag=0_32 src=36 c=3.33 p36=5 wall=775s
+GEN_DONE cls=leather kept=200/200 uniq_src=200/245 N=229 D=229 pass_rate=87.3% wall=774.9s
+2026-12-16 19:22:49 KST END cls=leather step=gen rc=0
+2026-12-16 19:22:49 KST START cls=leather step=inspect
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+INSPECT_WRN50_LOADED cls=leather n=200 sec=2.39
+INSPECT_DONE cls=leather kept=200 high=198 (99.0%) cos_mean=0.994459 cos_min=0.792331 p36_mean=7.38 pink_max=0.0000 wall=15.0s
+2026-12-16 19:23:05 KST END cls=leather step=inspect rc=0
+2026-12-16 19:23:05 KST START cls=leather step=cache_bank
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+CACHE_BANK_DONE cls=leather n_x=245 n_hn=198 pairs=200 patches=1476 rad=1.2659 sec=21.7
+2026-12-16 19:23:28 KST END cls=leather step=cache_bank rc=0
+2026-12-16 19:23:28 KST START cls=leather step=train
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+TRAIN cls=leather ep=01/40 sec=1.55 loss=0.2899 real=0.0163 fake=0.2728
+TRAIN cls=leather ep=10/40 sec=1.06 loss=0.0120 real=0.0001 fake=0.0120
+TRAIN cls=leather ep=20/40 sec=1.06 loss=0.0089 real=0.0000 fake=0.0090
+TRAIN cls=leather ep=30/40 sec=1.08 loss=0.0074 real=0.0000 fake=0.0077
+TRAIN cls=leather ep=40/40 sec=1.06 loss=0.0052 real=0.0000 fake=0.0054
+2026-12-16 19:24:15 KST END cls=leather step=train rc=0
+2026-12-16 19:24:15 KST START cls=leather step=eval
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+EVAL cls=leather ep=21 sec=7.97 i_auc=100.00 p_auc=99.11 pap=42.06 pro=-
+EVAL cls=leather ep=22 sec=7.81 i_auc=100.00 p_auc=99.11 pap=41.99 pro=-
+EVAL cls=leather ep=23 sec=7.66 i_auc=100.00 p_auc=99.10 pap=42.19 pro=-
+EVAL cls=leather ep=24 sec=7.68 i_auc=100.00 p_auc=99.11 pap=41.72 pro=-
+EVAL cls=leather ep=25 sec=7.65 i_auc=100.00 p_auc=99.09 pap=41.24 pro=-
+EVAL cls=leather ep=26 sec=7.79 i_auc=100.00 p_auc=99.11 pap=41.87 pro=-
+EVAL cls=leather ep=27 sec=7.64 i_auc=100.00 p_auc=99.10 pap=41.55 pro=-
+EVAL cls=leather ep=28 sec=7.67 i_auc=100.00 p_auc=99.08 pap=41.11 pro=-
+EVAL cls=leather ep=29 sec=7.70 i_auc=100.00 p_auc=99.08 pap=41.37 pro=-
+EVAL cls=leather ep=30 sec=7.84 i_auc=100.00 p_auc=99.09 pap=41.64 pro=-
+EVAL cls=leather ep=31 sec=7.59 i_auc=100.00 p_auc=99.06 pap=40.69 pro=-
+EVAL cls=leather ep=32 sec=7.60 i_auc=100.00 p_auc=99.05 pap=40.13 pro=-
+EVAL cls=leather ep=33 sec=7.68 i_auc=100.00 p_auc=99.07 pap=40.50 pro=-
+EVAL cls=leather ep=34 sec=7.77 i_auc=100.00 p_auc=99.08 pap=41.08 pro=-
+EVAL cls=leather ep=35 sec=7.65 i_auc=100.00 p_auc=99.09 pap=41.54 pro=-
+EVAL cls=leather ep=36 sec=18.41 i_auc=100.00 p_auc=99.10 pap=41.63 pro=98.39
+EVAL cls=leather ep=37 sec=18.75 i_auc=100.00 p_auc=99.11 pap=41.60 pro=98.30
+EVAL cls=leather ep=38 sec=18.69 i_auc=100.00 p_auc=99.11 pap=42.02 pro=98.27
+EVAL cls=leather ep=39 sec=18.50 i_auc=100.00 p_auc=99.10 pap=41.66 pro=98.34
+EVAL cls=leather ep=40 sec=18.70 i_auc=100.00 p_auc=99.11 pap=41.95 pro=98.36
+EVAL_DONE cls=leather wall=214.6s ep40={'epoch': 40, 'i_auroc': 1.0, 'pixel_auroc': 0.99109, 'pixel_ap': 0.41952, 'pro': 0.983648}
+2026-12-16 19:27:51 KST END cls=leather step=eval rc=0
+2026-12-16 19:27:51 KST CLASS_DONE cls=leather
+2026-12-16 19:27:51 KST START cls=transistor step=gen
+GEN_INIT cls=transistor n_train=213 target=200 max_j=3 max_nN=1800 max_nD=1000 max_wall=2700.0
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.25it/s]
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00,  3.84it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00,  3.84it/s]
+FLUX_LOADED cls=transistor sec=10.17
+GEN cls=transistor keep=1/200 N=1 D=1 tag=1_32 src=28 c=0.95 p36=4 wall=14s
+GEN cls=transistor keep=20/200 N=46 D=45 tag=0_64 src=136 c=6.48 p36=2 wall=161s
+GEN cls=transistor keep=40/200 N=92 D=91 tag=3_48 src=174 c=1.62 p36=5 wall=313s
+GEN cls=transistor keep=60/200 N=139 D=138 tag=1_32 src=30 c=0.86 p36=3 wall=469s
+GEN cls=transistor keep=80/200 N=180 D=179 tag=1_32 src=108 c=0.61 p36=2 wall=605s
+GEN cls=transistor keep=100/200 N=213 D=211 tag=2_32 src=204 c=1.62 p36=6 wall=715s
+GEN cls=transistor keep=120/200 N=240 D=237 tag=2_64 src=45 c=2.12 p36=11 wall=805s
+GEN cls=transistor keep=140/200 N=278 D=275 tag=3_48 src=3 c=2.08 p36=7 wall=931s
+GEN cls=transistor keep=160/200 N=312 D=309 tag=3_48 src=101 c=2.70 p36=7 wall=1045s
+GEN cls=transistor keep=180/200 N=361 D=358 tag=1_48 src=124 c=1.20 p36=3 wall=1207s
+GEN cls=transistor keep=200/200 N=397 D=394 tag=3_32 src=177 c=0.78 p36=1 wall=1328s
+GEN_DONE cls=transistor kept=200/200 uniq_src=200/213 N=397 D=394 pass_rate=50.8% wall=1327.8s
+2026-12-16 19:50:02 KST END cls=transistor step=gen rc=0
+2026-12-16 19:50:02 KST START cls=transistor step=inspect
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+INSPECT_WRN50_LOADED cls=transistor n=200 sec=2.39
+INSPECT_DONE cls=transistor kept=200 high=198 (99.0%) cos_mean=0.996019 cos_min=0.94285 p36_mean=4.405 pink_max=0.0000 wall=16.7s
+2026-12-16 19:50:20 KST END cls=transistor step=inspect rc=0
+2026-12-16 19:50:20 KST START cls=transistor step=cache_bank
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+CACHE_BANK_DONE cls=transistor n_x=213 n_hn=198 pairs=200 patches=881 rad=1.3466 sec=22.7
+2026-12-16 19:50:43 KST END cls=transistor step=cache_bank rc=0
+2026-12-16 19:50:43 KST START cls=transistor step=train
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+TRAIN cls=transistor ep=01/40 sec=1.58 loss=0.4292 real=0.0479 fake=0.3524
+TRAIN cls=transistor ep=10/40 sec=0.97 loss=0.0232 real=0.0015 fake=0.0183
+TRAIN cls=transistor ep=20/40 sec=0.97 loss=0.0113 real=0.0007 fake=0.0099
+TRAIN cls=transistor ep=30/40 sec=0.96 loss=0.0076 real=0.0003 fake=0.0071
+TRAIN cls=transistor ep=40/40 sec=0.97 loss=0.0051 real=0.0002 fake=0.0047
+2026-12-16 19:51:27 KST END cls=transistor step=train rc=0
+2026-12-16 19:51:27 KST START cls=transistor step=eval
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/dlckdals/miniconda3/envs/simplenet/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1`. You can also use `weights=Wide_ResNet50_2_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+EVAL cls=transistor ep=21 sec=6.86 i_auc=87.71 p_auc=65.03 pap=24.36 pro=-
+EVAL cls=transistor ep=22 sec=6.42 i_auc=86.62 p_auc=64.32 pap=25.00 pro=-
+EVAL cls=transistor ep=23 sec=6.24 i_auc=86.38 p_auc=65.55 pap=24.85 pro=-
+EVAL cls=transistor ep=24 sec=6.11 i_auc=87.08 p_auc=66.38 pap=25.44 pro=-
+EVAL cls=transistor ep=25 sec=6.01 i_auc=88.37 p_auc=64.89 pap=24.62 pro=-
+EVAL cls=transistor ep=26 sec=5.78 i_auc=87.62 p_auc=65.57 pap=25.35 pro=-
+EVAL cls=transistor ep=27 sec=5.90 i_auc=87.04 p_auc=65.38 pap=25.22 pro=-
+EVAL cls=transistor ep=28 sec=5.86 i_auc=87.25 p_auc=63.82 pap=24.69 pro=-
+EVAL cls=transistor ep=29 sec=6.12 i_auc=87.58 p_auc=64.98 pap=25.07 pro=-
+EVAL cls=transistor ep=30 sec=6.05 i_auc=88.21 p_auc=65.60 pap=25.12 pro=-
+EVAL cls=transistor ep=31 sec=6.09 i_auc=87.46 p_auc=64.97 pap=24.74 pro=-
+EVAL cls=transistor ep=32 sec=5.93 i_auc=86.58 p_auc=63.74 pap=24.63 pro=-
+EVAL cls=transistor ep=33 sec=5.93 i_auc=87.00 p_auc=64.67 pap=25.12 pro=-
+EVAL cls=transistor ep=34 sec=5.86 i_auc=85.75 p_auc=63.74 pap=24.35 pro=-
+EVAL cls=transistor ep=35 sec=5.97 i_auc=88.88 p_auc=64.55 pap=25.04 pro=-
+EVAL cls=transistor ep=36 sec=16.37 i_auc=87.38 p_auc=63.92 pap=24.66 pro=60.31
+EVAL cls=transistor ep=37 sec=16.56 i_auc=88.04 p_auc=64.82 pap=25.03 pro=62.16
+EVAL cls=transistor ep=38 sec=16.52 i_auc=87.79 p_auc=64.78 pap=25.10 pro=60.43
+EVAL cls=transistor ep=39 sec=16.38 i_auc=88.33 p_auc=65.21 pap=25.69 pro=61.77
+EVAL cls=transistor ep=40 sec=16.42 i_auc=88.58 p_auc=65.07 pap=25.85 pro=61.25
+EVAL_DONE cls=transistor wall=179.0s ep40={'epoch': 40, 'i_auroc': 0.885833, 'pixel_auroc': 0.65065, 'pixel_ap': 0.258544, 'pro': 0.612508}
+2026-12-16 19:54:27 KST END cls=transistor step=eval rc=0
+2026-12-16 19:54:27 KST CLASS_DONE cls=transistor
+2026-12-16 19:54:27 KST ALL_DONE

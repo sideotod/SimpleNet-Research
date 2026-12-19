@@ -1,0 +1,32 @@
+{
+  "ckpt": "last",
+  "i_auroc": 0.9933166248955723,
+  "p_auroc": 0.9888556725901055,
+  "pro": 0.9583728994592424,
+  "pixel_ap": 0.3493241128905176,
+  "efficiency": {
+    "original": {
+      "fps": 4.667634972209462,
+      "latency_ms": 214.24126049999197,
+      "latency_b1_ms": 217.7589264107295,
+      "latency_b1_std_ms": 8.368811780244725,
+      "peak_vram_mib": 2284.236328125
+    },
+    "lean": {
+      "fps": 111.8950368692211,
+      "latency_ms": 8.93694687431726,
+      "latency_b1_ms": 10.402313808206086,
+      "latency_b1_std_ms": 0.18881683013092243,
+      "peak_vram_mib": 886.048828125
+    },
+    "model": {
+      "fps": 127.89819462888539,
+      "latency_ms": 7.818718652766293,
+      "latency_b1_ms": 9.251636006714156,
+      "latency_b1_std_ms": 0.2916648953336517,
+      "peak_vram_mib": 886.048828125
+    }
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "batch_size": 4
+}

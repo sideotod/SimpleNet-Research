@@ -1,0 +1,64 @@
+{
+  "ckpt": "last",
+  "i_auroc": 1.0,
+  "p_auroc": 0.9804655373143185,
+  "pro": 0.9344159188303032,
+  "pixel_ap": 0.7119488320769645,
+  "efficiency": {
+    "original": {
+      "fps": 7.643352652058176,
+      "latency_ms": 130.83263922550054,
+      "latency_b1_ms": 132.86834516624236,
+      "latency_b1_std_ms": 4.709053846975833,
+      "peak_vram_mib": 1495.533203125
+    },
+    "lean": {
+      "fps": 142.71999782206066,
+      "latency_ms": 7.006726564323327,
+      "latency_b1_ms": 8.583856060685791,
+      "latency_b1_std_ms": 0.39868818968235625,
+      "peak_vram_mib": 650.392578125
+    },
+    "model": {
+      "fps": 159.02206441911346,
+      "latency_ms": 6.288435530332646,
+      "latency_b1_ms": 7.795142178165626,
+      "latency_b1_std_ms": 0.6107659953767611,
+      "peak_vram_mib": 650.392578125
+    }
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "batch_size": 4,
+  "stage": {
+    "backbone_knn_raw": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9829639968817229,
+      "pixel_ap": 0.7693201324091379
+    },
+    "backbone_knn_smooth": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9833351593902805,
+      "pixel_ap": 0.7737796400421972
+    },
+    "adapter_knn_raw": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9819723244019182,
+      "pixel_ap": 0.7450468652317103
+    },
+    "adapter_knn_smooth": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9822804687645265,
+      "pixel_ap": 0.748067418204685
+    },
+    "dsc_raw": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9803900069083903,
+      "pixel_ap": 0.7104343742702897
+    },
+    "dsc_smooth": {
+      "i_auroc": 1.0,
+      "p_auroc": 0.9804655372686218,
+      "pixel_ap": 0.7119488446444338
+    }
+  }
+}
